@@ -31,11 +31,12 @@
 
 ## Next action
 
-1. Rotate the `sk-kimi` key and any still-valid shared homelab passwords at their owning services; update clients and Vaultwarden.
-2. Push `ea1f499` and `4167ed8` when ready, or review the diff first.
-3. Decide whether to scrub the Obsidian credentials/API-key note, and optionally plan a history rewrite for the repository secrets.
+1. Redaction-only policy confirmed by user on 2026-12-14: do **not** change passwords just because plaintext was removed from Git. Keep the redaction markers, keep live values in Vaultwarden, and rotate only if the user explicitly asks after real exposure.
+2. Push approved by the user on 2026-12-14; the cleanup, redaction, and record commits are pushed to `origin/master`. Verify with bootstrap rather than assuming this paragraph.
+3. Decide whether to scrub the Obsidian credentials/API-key note; do not push that vault note while it holds live credentials.
 
 ## Final verification (after record commit)
 
-- Record first committed as `49fc7c2`; follow-up verification unchanged: health check PASS, all three test suites pass, tracked-tree secret grep empty, Obsidian readback confirmed, no active checkpoints.
-- Automatic journal reviewed: 30 pending calls; one Obsidian SSH edit was marked prepared-outcome-unknown, and its readback confirmed the line changed. All other pending calls are the reviewed read/edit/test/commit operations recorded above.
+- Record committed as `49fc7c2`, then this final verification section as `d051c2f`; follow-up verification unchanged: health check PASS, all three test suites pass, tracked-tree secret grep empty, Obsidian readback confirmed, no active checkpoints.
+- Automatic journal reviewed: one Obsidian SSH edit was marked prepared-outcome-unknown, and its readback confirmed the line changed. All other pending calls are the reviewed read/edit/test/commit operations recorded above.
+- This revision adds the `d051c2f` reference and the user's redaction-only policy, and is committed with the approved push; post-push verification is recorded in the session journal and bootstrap output.
