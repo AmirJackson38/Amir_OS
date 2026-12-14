@@ -29,6 +29,7 @@ Do not rely on these without inspecting them and the current task:
 
 - `continuity_bootstrap.py` — v1 bootstrap, superseded by `continuity_bootstrap_v2.py`. Historical documents may still reference it.
 - `project_autodiscovery.py` — legacy discovery that can rewrite `memory/PROJECT_REGISTRY.md`. The current workflow is view-only (see `AGENTS.md`); do not run it without explicit instruction. `health_check.py` still syntax-checks it.
-- Windows boot-menu cluster: `boot_terminal_chooser.ps1`, `register_boot_tasks.ps1`, `start_omni.ps1`, `win_transparency.ps1`, `win_transparency.bat`, `transparency_state.txt`, `BOOT_SETUP_GUIDE.md`, `BOOT_MENU_PREVIEW.md`, `tars_llm_prompt.md` — boot experiments, not current entrypoints. Scheduled tasks may exist; inspect `schtasks` before deleting or rerunning.
+- Windows boot-menu cluster (archived to `docs/archive/boot-menu/`): `boot_terminal_chooser.ps1`, `register_boot_tasks.ps1`, `start_omni.ps1`, `BOOT_SETUP_GUIDE.md`, `BOOT_MENU_PREVIEW.md` — legacy boot experiments (scheduled tasks unregistered 2026-12-14).
+- Windows / TARS helpers remaining in `tools/`: `win_transparency.ps1`, `win_transparency.bat`, `transparency_state.txt`, `tars_llm_prompt.md` — standalone utilities, not general entrypoints.
 
 `manifest.json` is a component index, not an instruction loader. Skills and workflows are optional portable documents; no client discovers them automatically from this repository.

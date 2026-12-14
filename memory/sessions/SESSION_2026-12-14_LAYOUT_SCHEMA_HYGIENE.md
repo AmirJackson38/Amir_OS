@@ -33,8 +33,13 @@
 - `node --test tools/test_task_checkpoint.mjs tools/test_memory_hooks.mjs`: 14/14 pass.
 - `myagent.os_auditor._check_memory()`: `pass` (`HEAD.md agrees with PROJECT_STATE.json (Phase 10.3.1)`).
 
+## Follow-up (2026-12-14 — Push & Boot Task Cleanup)
+
+- **Pushed `Amir_OS` (`master`):** `27db65d..c2f711f` pushed cleanly to `origin/master` (0 secret hits across `origin/master..HEAD`).
+- **Removed Windows Task Scheduler boot tasks:** Unregistered `\Amir OS\Boot Terminal Chooser`, `\Amir OS\Start OmniRoute`, and `\OmniRoute`, and removed the empty `\Amir OS` Task Scheduler folder (`Get-ScheduledTask` confirmed `Remaining matching tasks: NONE`). User config files under `C:\Users\Admin\.omniroute\` were left untouched on disk.
+- **Archived boot-menu cluster:** Moved `boot_terminal_chooser.ps1`, `register_boot_tasks.ps1`, `start_omni.ps1`, `BOOT_SETUP_GUIDE.md`, and `BOOT_MENU_PREVIEW.md` from `tools/` to `docs/archive/boot-menu/` (`8e7597a`), updated `tools/README.md`, and committed the documentation/session follow-up.
+
 ## Uncertainty & Next Action
 
 - OpenCode session `ses_d8a908c89ffeSewaX53m885myf` had 13 `returned-unverified` `bash`-only calls from `2026-12-14T19:47:52Z`–`19:50:47Z` (11 exit 0, 2 exit 1; no `edit`/`write` calls), acknowledged via `MemoryJournal.complete` with this record after verifying working-tree state.
-- Windows Task Scheduler still has `Ready` tasks `\Amir OS\Boot Terminal Chooser` and `\Amir OS\Start OmniRoute` (`tools/register_boot_tasks.ps1 -Uninstall` requires Administrator privileges and user decision on whether OmniRoute / boot chooser startup tasks are still wanted).
-- **Next:** Decide whether to keep or uninstall `\Amir OS\Boot Terminal Chooser` and `\Amir OS\Start OmniRoute`, and push `Amir_OS` `master` to `origin/master` if ready.
+- **Next:** None required for the audit/cleanup baseline; verify live services/Pi runtime separately when next working on TARS or homelab nodes.
