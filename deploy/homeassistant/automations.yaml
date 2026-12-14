@@ -1,0 +1,54 @@
+- id: blink_cached_stills_20261027
+  alias: Camera Hub - update stills
+  description: Copy existing HA Blink camera images into LAN-only Homarr gallery files.
+  triggers:
+    - trigger: time_pattern
+      minutes: "/15"
+    - trigger: homeassistant
+      event: start
+  actions:
+    # Let Blink finish its initial cloud refresh after Home Assistant starts.
+    - delay: "00:01:00"
+    - action: camera.snapshot
+      target:
+        entity_id: camera.door_bell
+      data:
+        filename: /config/www/blink-stills/door-bell.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.outdoor_4_bhsf
+      data:
+        filename: /config/www/blink-stills/outdoor.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.hallway
+      data:
+        filename: /config/www/blink-stills/hallway.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.kitchen
+      data:
+        filename: /config/www/blink-stills/kitchen.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.amir_room
+      data:
+        filename: /config/www/blink-stills/amir-room.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.master_bathroom
+      data:
+        filename: /config/www/blink-stills/master-bathroom.jpg
+      continue_on_error: true
+    - action: camera.snapshot
+      target:
+        entity_id: camera.2nd_bathroom
+      data:
+        filename: /config/www/blink-stills/second-bathroom.jpg
+      continue_on_error: true
+  mode: single

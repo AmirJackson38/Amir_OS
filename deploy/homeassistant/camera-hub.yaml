@@ -1,0 +1,84 @@
+title: Camera Hub
+views:
+  - title: Cameras
+    path: cameras
+    icon: mdi:cctv
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Front door & outside
+            icon: mdi:doorbell-video
+          - type: picture-entity
+            entity: camera.door_bell
+            name: Doorbell
+            show_state: false
+          - type: picture-entity
+            entity: camera.outdoor_4_bhsf
+            name: Outdoors
+            show_state: false
+      - type: grid
+        cards:
+          - type: heading
+            heading: Inside
+            icon: mdi:home-outline
+          - type: picture-entity
+            entity: camera.hallway
+            name: Hallway
+            show_state: false
+          - type: picture-entity
+            entity: camera.kitchen
+            name: Kitchen
+            show_state: false
+          - type: picture-entity
+            entity: camera.amir_room
+            name: Amir's room
+            show_state: false
+          - type: picture-entity
+            entity: camera.master_bathroom
+            name: Master bathroom
+            show_state: false
+          - type: picture-entity
+            entity: camera.2nd_bathroom
+            name: Second bathroom
+            show_state: false
+      - type: grid
+        cards:
+          - type: markdown
+            content: |
+              **These are Blink still images, not live streams.** Image freshness
+              depends on Blink's cloud updates; tapping a camera opens its
+              details. Keep the Blink app for live viewing. No cameras are
+              automatically triggered just by opening this page.
+          - type: button
+            name: Security overview
+            icon: mdi:shield-home-outline
+            tap_action:
+              action: navigate
+              navigation_path: /dashboard-security
+  - title: Start here
+    path: start
+    icon: mdi:information-outline
+    cards:
+      - type: markdown
+        title: Your smart-home hub
+        content: |
+          ## Welcome to Amir Home
+          **Camera Hub** keeps your camera stills together. The built-in **Home**
+          and **Security** pages will group other devices as you add them.
+
+          Blink is already connected. There's no need to use **Add integration**
+          again unless you change accounts. You can manage it in
+          **Settings → Devices & services → Blink**.
+
+          The dashboard requires your Home Assistant login and is available
+          on your homelab LAN or through WireGuard; live video remains in the
+          Blink app.
+      - type: button
+        name: Manage integrations
+        icon: mdi:devices
+        tap_action:
+          action: navigate
+          navigation_path: /config/integrations

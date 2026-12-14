@@ -1,0 +1,159 @@
+{
+  "updatedAt": "2026-10-28T05:00:58.410Z",
+  "vaultName": "Amir's Obsidian Vault",
+  "totalStudyMinutes": 280,
+  "totalStudyHours": 4.7,
+  "activeStudyDaysCount": 4,
+  "totalNotesCount": 169,
+  "days": {
+    "2026-09-30": {
+      "date": "2026-09-30",
+      "studyMinutes": 0,
+      "notesCount": 1,
+      "dailyNote": "Daily Notes/2026-09-30.md",
+      "sessions": [],
+      "notes": []
+    },
+    "2026-10-01": {
+      "date": "2026-10-01",
+      "studyMinutes": 0,
+      "notesCount": 1,
+      "dailyNote": "Daily Notes/2026-10-01.md",
+      "sessions": [],
+      "notes": []
+    },
+    "2026-10-04": {
+      "date": "2026-10-04",
+      "studyMinutes": 35,
+      "notesCount": 4,
+      "dailyNote": "Daily Notes/2026-10-04.md",
+      "sessions": [
+        {
+          "title": "Network Subnetting & CIDR Calculations",
+          "topic": "Network+ Subnetting",
+          "duration": 35,
+          "outcome": "Mastered slash notation (/24 through /28) host and subnet boundary formulas without a calculator.",
+          "file": "Trackers/Sessions/2026-10-04 Subnetting.md"
+        }
+      ],
+      "notes": [
+        {
+          "title": "2026-10-04",
+          "path": "Daily Notes/2026-10-04.md"
+        },
+        {
+          "title": "2026-10-04",
+          "path": "Trackers/Habit Days/2026-10-04.md"
+        },
+        {
+          "title": "2026-10-04 Subnetting",
+          "path": "Trackers/Sessions/2026-10-04 Subnetting.md"
+        }
+      ]
+    },
+    "2026-10-05": {
+      "date": "2026-10-05",
+      "studyMinutes": 45,
+      "notesCount": 4,
+      "dailyNote": "Daily Notes/2026-10-05.md",
+      "sessions": [
+        {
+          "title": "Linux Systemd Services & Journalctl Diagnostics",
+          "topic": "Linux Diagnostics",
+          "duration": 45,
+          "outcome": "Practiced systemctl unit status checks, journalctl -u filtering, and restarting failed test daemon.",
+          "file": "Trackers/Sessions/2026-10-05 Linux Services.md"
+        }
+      ],
+      "notes": [
+        {
+          "title": "2026-10-05",
+          "path": "Daily Notes/2026-10-05.md"
+        },
+        {
+          "title": "2026-10-05",
+          "path": "Trackers/Habit Days/2026-10-05.md"
+        },
+        {
+          "title": "2026-10-05 Linux Services",
+          "path": "Trackers/Sessions/2026-10-05 Linux Services.md"
+        }
+      ]
+    },
+    "2026-10-06": {
+      "date": "2026-10-06",
+      "studyMinutes": 50,
+      "notesCount": 5,
+      "dailyNote": "Daily Notes/2026-10-06.md",
+      "sessions": [
+        {
+          "title": "Homelab ER605 WireGuard & Routing",
+          "topic": "WireGuard & Routing",
+          "duration": 50,
+          "outcome": "Configured WireGuard peer handshake, verified handshake keepalive and traffic routing through ER605 tunnel.",
+          "file": "Trackers/Sessions/2026-10-06 WireGuard Lab.md"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Plugin Setup Guide",
+          "path": "08 Templates/Plugin Setup Guide.md"
+        },
+        {
+          "title": "2026-10-06",
+          "path": "Daily Notes/2026-10-06.md"
+        },
+        {
+          "title": "2026-10-06",
+          "path": "Trackers/Habit Days/2026-10-06.md"
+        },
+        {
+          "title": "2026-10-06 WireGuard Lab",
+          "path": "Trackers/Sessions/2026-10-06 WireGuard Lab.md"
+        }
+      ]
+    },
+    "2026-10-13": {
+      "date": "2026-10-13",
+      "studyMinutes": 150,
+      "notesCount": 4,
+      "dailyNote": "Daily Notes/2026-10-13.md",
+      "sessions": [
+        {
+          "title": "CompTIA Security+ Network Security Capabilities",
+          "topic": "Security & Network Security Capabilities",
+          "duration": 150,
+          "outcome": "Comprehensive deep dive and synthesis into benchmarks (CIS/STIG), switch and router port security, wireless encryption (WEP to WPA3), ACLs vs firewalls, IDS/IPS, and endpoint/MDM hardening.",
+          "file": "Trackers/Sessions/2026-10-13 Security Capabilities.md"
+        }
+      ],
+      "notes": [
+        {
+          "title": "Security & Network Security Capabilities",
+          "path": "04 Knowledge Base/Security+ (CompTIA)/Security & Network Security Capabilities.md"
+        },
+        {
+          "title": "2026-10-13",
+          "path": "Daily Notes/2026-10-13.md"
+        },
+        {
+          "title": "2026-10-13 Security Capabilities",
+          "path": "Trackers/Sessions/2026-10-13 Security Capabilities.md"
+        }
+      ]
+    },
+    "2026-10-15": {
+      "date": "2026-10-15",
+      "studyMinutes": 0,
+      "notesCount": 2,
+      "dailyNote": "Daily Notes/2026-10-15.md",
+      "sessions": [],
+      "notes": [
+        {
+          "title": "2026-10-15",
+          "path": "Daily Notes/2026-10-15.md"
+        }
+      ]
+    }
+  }
+}

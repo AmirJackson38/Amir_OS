@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camera Stills · Amir Home</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 18px; color: #eff3ff; background: #0b1425; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 1.3rem; letter-spacing: .03em; }
+    p { color: #a8bad5; margin: 5px 0 0; font-size: .87rem; }
+    a { color: #9bd9fb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+    figure { margin: 0; border: 1px solid #29405e; background: #122038; border-radius: 13px; overflow: hidden; }
+    img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #1d2e49; }
+    figcaption { display: flex; justify-content: space-between; gap: 6px; padding: 9px 11px; font-size: .86rem; }
+    .tag { color: #a8bad5; }
+    button { background: #215a84; color: white; border: 0; border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    button:hover { background: #3074a6; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Camera stills</h1>
+      <p>Recent Blink images · refreshed from Home Assistant every 15 minutes · not live video</p>
+    </div>
+    <div><button type="button" id="refresh">Refresh images</button> · <a href="http://192.168.0.104:8123/camera-hub/cameras" target="_blank" rel="noopener noreferrer">Open Camera Hub ↗</a></div>
+  </header>
+  <main class="grid">
+    <figure><img src="door-bell.jpg" data-file="door-bell.jpg" alt="Doorbell still"><figcaption>Doorbell <span class="tag">Outside</span></figcaption></figure>
+    <figure><img src="outdoor.jpg" data-file="outdoor.jpg" alt="Outdoor camera still"><figcaption>Outdoors <span class="tag">Outside</span></figcaption></figure>
+    <figure><img src="hallway.jpg" data-file="hallway.jpg" alt="Hallway still"><figcaption>Hallway <span class="tag">Inside</span></figcaption></figure>
+    <figure><img src="kitchen.jpg" data-file="kitchen.jpg" alt="Kitchen still"><figcaption>Kitchen <span class="tag">Inside</span></figcaption></figure>
+    <figure><img src="amir-room.jpg" data-file="amir-room.jpg" alt="Bedroom still"><figcaption>Amir's room <span class="tag">Inside</span></figcaption></figure>
+    <figure><img src="master-bathroom.jpg" data-file="master-bathroom.jpg" alt="Master bathroom still"><figcaption>Master bathroom <span class="tag">Inside</span></figcaption></figure>
+    <figure><img src="second-bathroom.jpg" data-file="second-bathroom.jpg" alt="Second bathroom still"><figcaption>Second bathroom <span class="tag">Inside</span></figcaption></figure>
+  </main>
+  <script>
+    const refresh = () => {
+      for (const image of document.querySelectorAll('img[data-file]')) {
+        image.src = image.dataset.file + '?v=' + Date.now();
+      }
+    };
+    document.getElementById('refresh').addEventListener('click', refresh);
+    setInterval(refresh, 5 * 60 * 1000);
+  </script>
+</body>
+</html>

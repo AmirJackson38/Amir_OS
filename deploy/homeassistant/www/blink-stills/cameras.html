@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>cams</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #030704;
+      --card-bg: #060e08;
+      --border: #1b5333;
+      --border-bright: #35ff6a;
+      --green: #35ff6a;
+      --green-dim: #229944;
+      --green-bright: #8affaa;
+      --amber: #f59e0b;
+      --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--green);
+      font: 11px/1.3 var(--font-mono);
+      overflow: hidden;
+      display: flex;
+    }
+    .term {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #040905;
+      padding: 3px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+      height: 24px;
+    }
+    .title {
+      font-weight: 700;
+      color: var(--green-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .meta-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--green-dim);
+      flex-shrink: 0;
+    }
+    .meta-status .badge {
+      color: var(--amber);
+      border: 1px solid #4a3408;
+      padding: 0 4px;
+      border-radius: 2px;
+      background: #140d02;
+    }
+    .screen {
+      flex: 1;
+      min-height: 0;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #020503;
+    }
+    .img-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: #000;
+      border: 1px solid #0e291b;
+      box-shadow: 0 0 6px rgba(0, 255, 100, 0.05);
+    }
+    .caption-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 8px;
+      background: #040905;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      height: 24px;
+      gap: 4px;
+    }
+    .caption-info {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .caption-info b {
+      color: var(--green-bright);
+      text-transform: uppercase;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .tag {
+      font-size: 9px;
+      padding: 0 4px;
+      border: 1px solid var(--border);
+      color: var(--green-dim);
+      text-transform: uppercase;
+    }
+    .cam-pills {
+      display: flex;
+      gap: 2px;
+    }
+    .pill {
+      background: transparent;
+      border: 1px solid #143522;
+      color: var(--green-dim);
+      font: 10px/1 var(--font-mono);
+      padding: 2px 5px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .pill:hover {
+      border-color: var(--border-bright);
+      color: var(--green-bright);
+    }
+    .pill.active {
+      background: #113620;
+      border-color: var(--green);
+      color: var(--green-bright);
+      font-weight: bold;
+    }
+    .controls {
+      border-top: 1px solid var(--border);
+      padding: 3px 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #040905;
+      flex-shrink: 0;
+      height: 26px;
+    }
+    button.btn {
+      background: #07150c;
+      color: var(--green);
+      border: 1px solid var(--border);
+      font: 10px/1 var(--font-mono);
+      padding: 3px 6px;
+      cursor: pointer;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    button.btn:hover {
+      background: #0f2c1a;
+      border-color: var(--border-bright);
+      color: var(--green-bright);
+    }
+    button.btn.active {
+      background: #10381e;
+      border-color: var(--green);
+      color: var(--green-bright);
+    }
+    .footer-status {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--green-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 4px var(--green);
+    }
+    .live-dot.paused {
+      background: #555;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="term">
+    <header>
+      <div class="title">amir@homelab:~$ cams</div>
+      <div class="meta-status">
+        <span id="cam-counter">CAM 1/7</span>
+        <span class="badge" id="sync-time">15m</span>
+      </div>
+    </header>
+
+    <div class="screen">
+      <div class="img-box">
+        <img id="cam-img" src="" alt="loading camera still...">
+      </div>
+    </div>
+
+    <div class="caption-bar">
+      <div class="caption-info">
+        <b id="cam-name">doorbell</b>
+        <span class="tag" id="cam-tag">outside</span>
+      </div>
+      <div class="cam-pills" id="pills"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="prev" title="Previous (Left)">◀</button>
+      <button class="btn" id="next" title="Next (Right)">▶</button>
+      <button class="btn" id="auto" title="Auto-cycle (Space)">AUTO: OFF</button>
+      <button class="btn" id="refresh" title="Reload (R)">⟳</button>
+      <div class="footer-status">
+        <span class="live-dot paused" id="live-dot"></span>
+        <span id="status-text">MANUAL</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAMS = [
+      {file: "door-bell.jpg", name: "doorbell", tag: "out"},
+      {file: "outdoor.jpg", name: "outdoor back", tag: "out"},
+      {file: "hallway.jpg", name: "hallway", tag: "in"},
+      {file: "kitchen.jpg", name: "kitchen", tag: "in"},
+      {file: "amir-room.jpg", name: "amir room", tag: "in"},
+      {file: "master-bathroom.jpg", name: "master bath", tag: "in"},
+      {file: "second-bathroom.jpg", name: "2nd bath", tag: "in"}
+    ];
+
+    let idx = 0;
+    let autoActive = false;
+    let cycleTimer = null;
+    let autoUpdateTimer = null;
+
+    const img = document.getElementById("cam-img");
+    const nameEl = document.getElementById("cam-name");
+    const tagEl = document.getElementById("cam-tag");
+    const counterEl = document.getElementById("cam-counter");
+    const syncTimeEl = document.getElementById("sync-time");
+    const statusTextEl = document.getElementById("status-text");
+    const liveDotEl = document.getElementById("live-dot");
+    const autoBtn = document.getElementById("auto");
+    const pillsContainer = document.getElementById("pills");
+
+    CAMS.forEach((c, i) => {
+      const pill = document.createElement("button");
+      pill.className = "pill" + (i === 0 ? " active" : "");
+      pill.textContent = String(i + 1);
+      pill.title = c.name + " (" + c.tag + ")";
+      pill.onclick = () => {
+        idx = i;
+        render(true);
+      };
+      pillsContainer.appendChild(pill);
+    });
+
+    function updatePills() {
+      const pills = pillsContainer.querySelectorAll(".pill");
+      pills.forEach((p, i) => {
+        if (i === idx) p.classList.add("active");
+        else p.classList.remove("active");
+      });
+    }
+
+    function render(forceBust = false) {
+      const c = CAMS[idx];
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      const bust = forceBust ? "?t=" + Date.now() : "?t=" + Math.floor(Date.now() / 30000);
+      img.src = "/api/camera/" + c.file + bust;
+      nameEl.textContent = c.name;
+      tagEl.textContent = c.tag;
+      counterEl.textContent = `CAM ${idx + 1}/${CAMS.length}`;
+      syncTimeEl.textContent = timeStr;
+      updatePills();
+    }
+
+    function setAuto(enable) {
+      autoActive = enable;
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+      }
+      if (autoActive) {
+        autoBtn.textContent = "AUTO: ON";
+        autoBtn.classList.add("active");
+        liveDotEl.classList.remove("paused");
+        statusTextEl.textContent = "12s";
+        cycleTimer = setInterval(() => {
+          idx = (idx + 1) % CAMS.length;
+          render(true);
+        }, 12000);
+      } else {
+        autoBtn.textContent = "AUTO: OFF";
+        autoBtn.classList.remove("active");
+        liveDotEl.classList.add("paused");
+        statusTextEl.textContent = "MANUAL";
+      }
+    }
+
+    autoUpdateTimer = setInterval(() => {
+      render(true);
+    }, 60000);
+
+    document.getElementById("prev").onclick = () => {
+      idx = (idx - 1 + CAMS.length) % CAMS.length;
+      render(true);
+    };
+
+    document.getElementById("next").onclick = () => {
+      idx = (idx + 1) % CAMS.length;
+      render(true);
+    };
+
+    autoBtn.onclick = () => {
+      setAuto(!autoActive);
+    };
+
+    document.getElementById("refresh").onclick = () => {
+      render(true);
+      statusTextEl.textContent = "REFRESHED";
+      setTimeout(() => {
+        statusTextEl.textContent = autoActive ? "12s" : "MANUAL";
+      }, 1500);
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        idx = (idx - 1 + CAMS.length) % CAMS.length;
+        render(true);
+      } else if (e.key === "ArrowRight") {
+        idx = (idx + 1) % CAMS.length;
+        render(true);
+      } else if (e.key === " " || e.code === "Space") {
+        e.preventDefault();
+        setAuto(!autoActive);
+      } else if (e.key.toLowerCase() === "r") {
+        render(true);
+      } else if (e.key >= "1" && e.key <= "7") {
+        idx = parseInt(e.key, 10) - 1;
+        render(true);
+      }
+    });
+
+    render(true);
+  </script>
+</body>
+</html>

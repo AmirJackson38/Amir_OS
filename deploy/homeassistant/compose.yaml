@@ -1,0 +1,12 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:2026.10.4
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      TZ: America/Chicago
+    ports:
+      - "192.168.0.104:8123:8123"
+    volumes:
+      - ./config:/config

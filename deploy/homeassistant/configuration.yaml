@@ -1,0 +1,26 @@
+# Keep Home Assistant's auto-generated Home and Security dashboards available.
+default_config:
+
+# Use the normal Home Assistant automation editor/storage convention.
+automation: !include automations.yaml
+
+homeassistant:
+  name: Amir Home
+
+# Limit database growth on the TARS Pi's SD card.
+recorder:
+  auto_purge: true
+  purge_keep_days: 7
+
+# A short orientation page; camera entities will populate the built-in
+# Security dashboard after the user connects Blink through the UI.
+lovelace:
+  mode: storage
+  dashboards:
+    camera-hub:
+      mode: yaml
+      filename: camera-hub.yaml
+      title: Camera Hub
+      icon: mdi:cctv
+      show_in_sidebar: true
+      require_admin: true
