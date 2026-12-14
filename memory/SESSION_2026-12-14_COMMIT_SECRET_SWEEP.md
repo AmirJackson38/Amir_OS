@@ -34,3 +34,8 @@
 1. Rotate the `sk-kimi` key and any still-valid shared homelab passwords at their owning services; update clients and Vaultwarden.
 2. Push `ea1f499` and `4167ed8` when ready, or review the diff first.
 3. Decide whether to scrub the Obsidian credentials/API-key note, and optionally plan a history rewrite for the repository secrets.
+
+## Final verification (after record commit)
+
+- Record first committed as `49fc7c2`; follow-up verification unchanged: health check PASS, all three test suites pass, tracked-tree secret grep empty, Obsidian readback confirmed, no active checkpoints.
+- Automatic journal reviewed: 30 pending calls; one Obsidian SSH edit was marked prepared-outcome-unknown, and its readback confirmed the line changed. All other pending calls are the reviewed read/edit/test/commit operations recorded above.
