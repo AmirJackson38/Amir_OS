@@ -1,52 +1,55 @@
 ---
 name: tars-architecture
-description: TARS project structure, boot precedence, agent rules, and architectural conventions
-when_to_use: "When understanding the TARS/Amir OS project structure, boot sequence, agent configuration, or architectural decisions"
+description: Amir OS entrypoints, authority model, and TARS project structure
+when_to_use: "When understanding Amir OS routing, authority rules, or the TARS project structure"
 allowed_tools: Read, Grep, Glob, Bash
-version: 1.0.0
+version: 1.1.0
 requires_skills: []
 references:
-  - AGENT_RULES.md
-  - BOOT_PRECEDENCE.md
-  - Boot.md
-  - memory/ARCHITECTURE_AUDIT_v2.md
+  - START_HERE.md
+  - identity/COLLABORATION.md
+  - AGENTS.md
+  - MEMORY_PROTOCOL.md
+  - HEAD.md
+  - PROJECT_STATE.json
+  - projects/tars-face/AGENTS.md
 ---
 
-# TARS Architecture Skill
+# TARS & Amir OS Architecture Skill
 
-## Project Structure
+## Entrypoint & Authority Order
 
-```
+1. `START_HERE.md` — portable task router (paired with `identity/COLLABORATION.md` for collaboration preferences)
+2. `AGENTS.md` — repository rules, safety checks, and `task_checkpoint.mjs` workflow
+3. `MEMORY_PROTOCOL.md` — single-owner truth model (Git for source, `PROJECT_STATE.json` for declared gates, live checks for Pi runtime, Obsidian for personal learning)
+4. `HEAD.md` + `projects/tars-face/AGENTS.md` — TARS navigation, runtime mode, and architectural invariants (verify `tars.local` separately before runtime claims)
+
+Legacy files (`AGENT_RULES.md`, `BOOT_PRECEDENCE.md`, `Boot.md`, `.agents/AGENTS_GLOBAL.md`, `memory/*_v2.md`) are thin pointers or historical context only—never treat them as current authority or reload old persona/budget directives.
+
+## Repository Layout
+
+```text
 Amir_OS/
-├── AGENT_RULES.md           # 10 universal operating principles
-├── BOOT_PRECEDENCE.md       # 6-level agent loading hierarchy
-├── Boot.md                  # 8-step startup sequence
-├── version.md               # Current milestone (v0.9.0)
-├── .agents/
-│   └── AGENTS_GLOBAL.md     # "Coldest Engineer" persona
-├── identity/                # COACH_MODE.md + PROFILE.md
-├── goals/                   # Long-term priorities
-├── learning/                # Skills tracker
-├── memory/                  # v2 files with char limits
-├── projects/                # Active project directories
-├── skills/                  # Progressive-load skill modules
-├── workflows/               # Structured procedure definitions
-├── tools/                   # Python utilities
-└── docs/                    # CHANGELOG, network docs
+├── START_HERE.md              # Portable entrypoint & task route table
+├── AGENTS.md                  # Repository safety & operational rules
+├── MEMORY_PROTOCOL.md         # Information ownership & retention rules
+├── HEAD.md                    # TARS operational navigation
+├── PROJECT_STATE.json         # Declared TARS checkpoint & acceptance gates
+├── RELEASE_STATE.md           # Candidate vs deployed release split
+├── identity/                  # COLLABORATION.md (stable contract), PROFILE, COACH_MODE
+├── docs/                      # Homelab network & quick reference, interruption recovery
+├── memory/                    # Dated SESSION_*.md records & historical *_v2.md context
+├── projects/
+│   ├── tars-face/             # TARS 3D frontend + Node runtime server
+│   └── my-agent/              # Terminal AI client for OmniRoute
+├── skills/                    # Optional portable skill docs (not auto-loaded)
+├── workflows/                 # Optional portable workflow docs (not auto-loaded)
+└── tools/                     # Bootstrap, preflight, checkpoint, health & vault checks
 ```
-
-## Agent Loading Order
-
-1. Local project AGENTS.md (if exists)
-2. AGENT_RULES.md (universal rules — always wins)
-3. AGENTS_GLOBAL.md (personality layer)
-4. identity/ (coach mode + profile)
-5. Context files (version, CURRENT_STATE, ACTIVE_PROJECT, SESSION_LOG, PROJECT_REGISTRY)
-6. Historical context (on-demand: DECISIONS, LESSONS, BOOTSTRAP)
 
 ## Key Principles
 
-- **Teach, don't only solve** — prioritize understanding
-- **Preserve simplicity** — question every addition
-- **Protect focus** — capture ideas, don't pursue them immediately
-- **Manage context efficiently** — load only what's needed
+- **Load only task-relevant context** — personal study uses the Obsidian vault (`Home.md` / `Learning Queue.md`) without loading TARS history
+- **Verify source vs runtime separately** — Windows is development; `tars.local` (`192.168.0.104:8080`) is production
+- **Preserve raw history** — generate bounded views with `tools/continuity_bootstrap_v2.py`; never truncate source records
+- **Protect focus & boundaries** — complete agreed scope with proportionate verification

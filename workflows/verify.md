@@ -2,7 +2,7 @@
 name: verify
 description: Check changed behavior and report precise evidence
 version: 1.0.0
-requires_skills: []
+requires_skills: [tars-memory, tars-architecture]
 requires_tools: [health_check]
 ---
 

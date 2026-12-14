@@ -19,14 +19,27 @@ def session_titles(text):
     return sorted(set(re.findall(r"^## Session (.+)$", text, re.MULTILINE)), reverse=True)
 
 
+def recent_session_entries(root):
+    """Collect newest session headings and dated memory/SESSION_*.md filenames."""
+    mem_dir = Path(root) / "memory"
+    entries = set()
+    log = mem_dir / "SESSION_LOG_v2.md"
+    if log.exists():
+        for title in session_titles(log.read_text(encoding="utf-8-sig")):
+            entries.add(title.strip())
+    if mem_dir.is_dir():
+        for path in mem_dir.glob("SESSION_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.md"):
+            entries.add(path.stem.removeprefix("SESSION_"))
+    return sorted(entries, reverse=True)
+
+
 def build_packet(root=ROOT, budget=DEFAULT_BUDGET):
     if budget < 1500:
         raise ValueError("Context budget must be at least 1500 characters")
     root = Path(root)
     state = json.loads((root / "PROJECT_STATE.json").read_text(encoding="utf-8-sig"))
     tars = state.get("tars", {})
-    log = root / "memory/SESSION_LOG_v2.md"
-    titles = session_titles(log.read_text(encoding="utf-8-sig"))[:3] if log.exists() else []
+    titles = recent_session_entries(root)[:5]
     packet = (
         "# Amir OS context view\n\n"
         f"Generated UTC: {datetime.now(timezone.utc).isoformat()}\n"

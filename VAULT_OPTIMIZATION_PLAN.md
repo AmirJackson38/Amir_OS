@@ -1,4 +1,7 @@
 # Vault Optimization Implementation Plan
+
+> **Historical planning record (superseded 2026-10-31):** The vault has since been implemented with the Stillwater `Home.md` dashboard (`01 Home`–`04 Next`), `02 Projects/Kanban *.md`, QuickAdd, Templater, Meta Bind, and Heatmap Tracker. Do **not** execute the superseded proposals below (such as creating `Projects/*.kanban` or replacing `Home.md`). See `C:/Users/Admin/Documents/Amir's Obsidian Vault/Reviews/Stillwater audit 2026-10-31.md` and `Capture & Find.md` for current vault state.
+
 **Target:** Amir's Obsidian Vault — Make it accessible, visual, and noob-friendly
 **Current State:** Clean Komorebi dashboard (3 blocks), 28 plugins enabled, vault ~17MB
 

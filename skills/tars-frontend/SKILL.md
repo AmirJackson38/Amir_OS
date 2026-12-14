@@ -14,7 +14,7 @@ references:
 
 ## Architecture
 
-Single-file Three.js application (`tars_face_v1.html`) loaded via CDN. No build step, no bundler.
+Single-file Three.js application (`tars_face_v1.html`) loaded offline-first via local `/three.module.js` (zero CDN dependencies). No build step, no bundler.
 
 ## Visual Systems
 

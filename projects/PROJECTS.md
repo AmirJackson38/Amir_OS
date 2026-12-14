@@ -23,7 +23,7 @@ Build a personal AI-assisted operating environment that maintains continuity acr
 
 Current stage:
 
-Building foundation.
+Active (`v0.9.0` continuity, governance, and recovery layer). See `START_HERE.md`.
 
 ---
 
@@ -92,17 +92,11 @@ Integration points:
 ## TARS
 
 Status:
-Side project
+Active — Phase 10.3.1 candidate checkpoint (`tars-v10.3.1`) / deployed `tars-v10.2.1` on `tars.local` (see `HEAD.md` and `PROJECT_STATE.json`)
 
 Purpose:
 
-Experiment with building a personal AI assistant.
-
-Relationship to Amir OS:
-
-TARS is a project within the larger Amir OS ecosystem.
-
-The goal is learning and experimentation.
+Persistent autonomous 3D world engine and physical Raspberry Pi presence layer inside the Amir OS ecosystem.
 
 ---
 

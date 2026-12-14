@@ -41,7 +41,7 @@
     {
       "id": "tars-architecture",
       "path": "skills/tars-architecture/SKILL.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "requires": []
     },
     {
@@ -133,6 +133,51 @@
     }
   ],
   "tools": [
+    {
+      "id": "agent_bootstrap",
+      "path": "tools/agent_bootstrap.mjs",
+      "description": "Read-only live Git state, recovery status, and declared project status"
+    },
+    {
+      "id": "agent_preflight",
+      "path": "tools/agent_preflight.mjs",
+      "description": "Read-only environment probe; optional existing-key SSH check"
+    },
+    {
+      "id": "task_checkpoint",
+      "path": "tools/task_checkpoint.mjs",
+      "description": "Atomic local interruption journal for multi-step mutation work"
+    },
+    {
+      "id": "check_staged_files",
+      "path": "tools/check_staged_files.mjs",
+      "description": "Governance pre-commit guard for staged paths and authority phrases"
+    },
+    {
+      "id": "opencode_memory_hooks",
+      "path": "tools/opencode_memory_hooks.mjs",
+      "description": "OpenCode plugin action journal (paired with tools/memory_hook_core.mjs)"
+    },
+    {
+      "id": "verify_vault",
+      "path": "tools/verify_vault.py",
+      "description": "Read-only Obsidian vault wikilink and native template validator"
+    },
+    {
+      "id": "memory_io",
+      "path": "tools/memory_io.py",
+      "description": "Atomic file write and exclusive writer-lock primitives"
+    },
+    {
+      "id": "memory_promoter",
+      "path": "tools/memory_promoter.py",
+      "description": "Queue supplied candidate observations for human review in memory/REVIEW_QUEUE.md"
+    },
+    {
+      "id": "auto_heal",
+      "path": "tools/auto_heal.py",
+      "description": "Compatibility diagnostic wrapper calling health_check.py; never mutates records"
+    },
     {
       "id": "health_check",
       "path": "tools/health_check.py",

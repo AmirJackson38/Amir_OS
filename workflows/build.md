@@ -2,7 +2,7 @@
 name: build
 description: Complete agreed implementation scope with proportionate verification
 version: 1.0.0
-requires_skills: [tars-architecture]
+requires_skills: [tars-architecture, tars-memory]
 requires_tools: []
 ---
 
