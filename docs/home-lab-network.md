@@ -103,11 +103,11 @@ Data accuracy standard enforced:
 | Device Name | Hardware / Model | Subnet / IP | MAC Address | Status | Notes & Services |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Xfinity Gateway** | Arris / Technicolor ISP Modem | `10.0.0.1` | — | `CONFIRMED` | Upstream ISP Gateway & Wi-Fi AP |
-| **TP-Link Omada ER605 v2** | Enterprise Multi-WAN Router | WAN: `10.0.0.170`<br>LAN: `192.168.0.1` | — | `CONFIRMED` | LAN Router, Firewall, WireGuard VPN Server. Web UI: `https://192.168.0.1` (`admin` / `Kaylan38`). |
-| **RealHD 2.5GbE Switch #1** | RealHD SW8-25G-MGV2 | `192.168.0.2` | `1C:2A:A3:2F:2B:73` | `CONFIRMED` | 8-Port 2.5GbE Managed Core Switch. Connected to ER605 LAN. Web UI: `http://192.168.0.2/` (`admin` / `AmirBarry24!`). |
-| **RealHD 2.5GbE Switch #2** | RealHD SW8-25G-MGV2 | `192.168.0.3` | `1C:2A:A3:2F:2B:43` | `CONFIRMED` | 8-Port 2.5GbE Switch serving Work PC. Connected to ER605 Port 5. Web UI: `http://192.168.0.3/` (`admin` / `AmirBarry24!`). Reconfigured from default `192.168.2.1`, committed to flash. |
-| **TrueNAS / Lab Node** | Dell OptiPlex 755 (Serial: `HQRN4H1`) | `192.168.0.100` | `00:21:9B:4C:5E:B7` (enp0s25) | `CONFIRMED` | TrueNAS SCALE 24.04.2.5. Intel Core 2 Duo E6550 (2C/2.33GHz), ~6GB RAM, 80GB boot HDD + 320GB data HDD. Web UI: `https://192.168.0.100` (`root` / `Kaylan38`). SSH: Disabled. Target: Re-provision as Container Lab. |
-| **Alarm Media Pi 4** | Raspberry Pi 4 Model B (4GB) | `192.168.0.103` | `2C:CF:67:7D:BE:9C` (eth)<br>`2C:CF:67:7D:BE:9F` (wlan) | `CONFIRMED` | Arch Linux ARM (`alarm`). Media & Cloud server. 2TB Lexar SSD ext4 at `/mnt/storage`. Hosts Immich (`:2283`), Plex (`:32400`), Node Exporter (`:9100`), **Obsidian LiveSync CouchDB (`:5984`)**, **Caddy reverse proxy (`:80/443`)**. SSH: `alarm` / `Kaylan38`. |
+| **TP-Link Omada ER605 v2** | Enterprise Multi-WAN Router | WAN: `10.0.0.170`<br>LAN: `192.168.0.1` | — | `CONFIRMED` | LAN Router, Firewall, WireGuard VPN Server. Web UI: `https://192.168.0.1` (`admin` / `[redacted 2026-12-14; see Vaultwarden]`). |
+| **RealHD 2.5GbE Switch #1** | RealHD SW8-25G-MGV2 | `192.168.0.2` | `1C:2A:A3:2F:2B:73` | `CONFIRMED` | 8-Port 2.5GbE Managed Core Switch. Connected to ER605 LAN. Web UI: `http://192.168.0.2/` (`admin` / `[redacted 2026-12-14; see Vaultwarden]`). |
+| **RealHD 2.5GbE Switch #2** | RealHD SW8-25G-MGV2 | `192.168.0.3` | `1C:2A:A3:2F:2B:43` | `CONFIRMED` | 8-Port 2.5GbE Switch serving Work PC. Connected to ER605 Port 5. Web UI: `http://192.168.0.3/` (`admin` / `[redacted 2026-12-14; see Vaultwarden]`). Reconfigured from default `192.168.2.1`, committed to flash. |
+| **TrueNAS / Lab Node** | Dell OptiPlex 755 (Serial: `HQRN4H1`) | `192.168.0.100` | `00:21:9B:4C:5E:B7` (enp0s25) | `CONFIRMED` | TrueNAS SCALE 24.04.2.5. Intel Core 2 Duo E6550 (2C/2.33GHz), ~6GB RAM, 80GB boot HDD + 320GB data HDD. Web UI: `https://192.168.0.100` (`root` / `[redacted 2026-12-14; see Vaultwarden]`). SSH: Disabled. Target: Re-provision as Container Lab. |
+| **Alarm Media Pi 4** | Raspberry Pi 4 Model B (4GB) | `192.168.0.103` | `2C:CF:67:7D:BE:9C` (eth)<br>`2C:CF:67:7D:BE:9F` (wlan) | `CONFIRMED` | Arch Linux ARM (`alarm`). Media & Cloud server. 2TB Lexar SSD ext4 at `/mnt/storage`. Hosts Immich (`:2283`), Plex (`:32400`), Node Exporter (`:9100`), **Obsidian LiveSync CouchDB (`:5984`)**, **Caddy reverse proxy (`:80/443`)**. SSH: `alarm` / `[redacted 2026-12-14; see Vaultwarden]`. |
 | **Apple iMac / Mac** | Apple Desktop | `10.0.0.190` | `EC:35:86:52:A2:7C` | `CONFIRMED` | Apple MAC Vendor. Open ports: Kerberos (88), EPPC (3031), Apple Remote Desktop VNC (5900), 6881, 49152. |
 | **Linux Device** | Unknown SBC / PC | `10.0.0.7` | Interface: `wlan0` | `UNKNOWN` | `wlan0` UP (`10.0.0.7`), `eth0` DOWN. Pending identity confirmation (potential Pi on Wi-Fi). |
 | **Intel System** | Intel Hardware | `10.0.0.112` | `9C:FC:E8:30:18:3A` | `UNKNOWN` | Intel MAC Vendor. TCP 9002 (WebSocket++ 0.8.2). **NOT TrueNAS**. |
@@ -200,7 +200,7 @@ Data accuracy standard enforced:
 ### Switch
 - **RealHD SW8-25G-MGV2:** 8-Port 2.5GbE Managed Core Switch
 - **Management IP:** `192.168.0.2` (Web UI: `http://192.168.0.2/`)
-- **Credentials:** `admin` / `AmirBarry24!`
+- **Credentials:** `admin` / `[redacted 2026-12-14; see Vaultwarden]`
 - **Ports:** 8 managed ports @ 2.5 Gbps each
 - **Function:** Core LAN switching for TrueNAS, TARS Pi, Alarm Pi, Admin PC, and future devices
 
@@ -235,7 +235,7 @@ Data accuracy standard enforced:
 ### 1. TrueNAS / Lab Node (`192.168.0.100`) — Dell OptiPlex 755
 * **OS:** TrueNAS SCALE 24.04.2.5 (Debian 12 base)
 * **Web UI:** `https://192.168.0.100` (Ports 80/443)
-* **Web Admin:** `root` (or `admin`) | Password: `Kaylan38`
+* **Web Admin:** `root` (or `admin`) | Password: `[redacted 2026-12-14; see Vaultwarden]`
 * **SSH Status:** Currently STOPPED (Port 22 closed; enable via Web UI $\rightarrow$ System Settings $\rightarrow$ Services $\rightarrow$ SSH)
 * **Hardware Specs (Live Verified):**
   - CPU: Intel Core 2 Duo E6550 @ 2.33 GHz (2 cores, 2 threads, 64-bit)
@@ -250,11 +250,11 @@ Data accuracy standard enforced:
 * **FastAPI TSE Backend:** TCP `8000` (Container: `tse_fastapi_backend`)
 * **PostgreSQL Database:** TCP `5432` (Container: `tse_postgres_db`)
 * **DuckDNS Dynamic DNS Client:** Background Service (Container: `duckdns`) — Keeps `amirshomelab.duckdns.org` linked to current dynamic public IP.
-* **Pi-hole DNS Server:** TCP/UDP `53` (Container: `pihole`, network: host) — Local DNS with custom rewrite `amirshomelab.duckdns.org` → `192.168.0.103`. Web UI: `http://192.168.0.104/admin` (`AmirBarry24!`).
+* **Pi-hole DNS Server:** TCP/UDP `53` (Container: `pihole`, network: host) — Local DNS with custom rewrite `amirshomelab.duckdns.org` → `192.168.0.103`. Web UI: `http://192.168.0.104/admin` (`[redacted 2026-12-14; see Vaultwarden]`).
 
 ### 3. Alarm Media & Cloud Node (`192.168.0.103` / `alarm`)
 * **OS:** Arch Linux ARM (Linux alarm 6.6.x-aarch64)
-* **SSH Access:** `ssh alarm@192.168.0.103` | User: `alarm` | Password: `Kaylan38`
+* **SSH Access:** `ssh alarm@192.168.0.103` | User: `alarm` | Password: `[redacted 2026-12-14; see Vaultwarden]`
 * **Attached Storage:** 2TB Lexar External SSD (`/dev/sda1` ext4, label `storage`) mounted at `/mnt/storage`
 * **Timezone:** `America/Chicago` (CDT, UTC-5)
 
@@ -262,7 +262,7 @@ Data accuracy standard enforced:
 1. **Immich Photo & Video Cloud** (`/mnt/storage/services/immich/`):
    * **Web UI / Mobile API:** TCP `2283` (`http://192.168.0.103:2283`)
    * **Admin Account:** `amirjacksonmusic@gmail.com`
-   * **Admin Password:** `AmirBarry24!`
+   * **Admin Password:** `[redacted 2026-12-14; see Vaultwarden]`
    * **Database:** PostgreSQL 14 with VectorChord (`ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0`)
       - Internal Port: `5432`
       - DB Name: `immich` | DB User: `postgres` | DB Password: `postgres`
@@ -292,7 +292,7 @@ Data accuracy standard enforced:
    * **Database API / Sync Endpoint (Internal):** TCP `5984` (`http://127.0.0.1:5984`)
    * **Container Name:** `obsidian-livesync` (`couchdb:3.3.3`)
    * **Vault DB:** `obsidian-vault`
-   * **Auth:** User: `admin` | Password: `AmirBarry24!`
+   * **Auth:** User: `admin` | Password: `[redacted 2026-12-14; see Vaultwarden]`
    * **Data Storage:** `/mnt/storage/services/obsidian-livesync/data`
    * **Config:** `/mnt/storage/services/obsidian-livesync/local.ini` (CORS enabled for Obsidian)
 
@@ -317,7 +317,7 @@ Data accuracy standard enforced:
 6. **Vaultwarden Password Manager** (`/mnt/storage/services/vaultwarden/`):
    * **Container:** `vaultwarden` (`vaultwarden/server:latest`)
    * **Public URL:** `https://vault.amirshomelab.duckdns.org`
-   * **Admin Token:** `AmirBarry24!` (access `/admin` panel)
+   * **Admin Token:** `[redacted 2026-12-14; see Vaultwarden]` (access `/admin` panel)
    * **Database:** SQLite at `/data/db.sqlite3` (bind-mounted to SSD)
    * **Signups:** Enabled (`SIGNUPS_ALLOWED=true`)
 
@@ -331,7 +331,7 @@ Data accuracy standard enforced:
    * **Container:** `homarr` (`ghcr.io/homarr-labs/homarr:latest`) + `homarr-terminal` (`ttyd:alpine`)
    * **LAN Endpoints:** `http://192.168.0.103:7575/boards/homelab` (Homarr) | `http://192.168.0.103:7681` (Terminal HUD)
    * **Config / DB:** `/mnt/storage/services/homarr/appdata/` (SQLite `db.sqlite`, custom cyber-glassmorphism CSS)
-   * **Auth:** User: `amir` | Password: `AmirBarry24!` (Public LAN viewing enabled)
+   * **Auth:** User: `amir` | Password: `[redacted 2026-12-14; see Vaultwarden]` (Public LAN viewing enabled)
    * **Features:** Mapped 1:1 against homelab topology, integrated SSH jump menu, container monitor, and live telemetry
 
 8. **Actual Budget** (`/mnt/storage/services/actual-budget/`):
@@ -351,33 +351,35 @@ Data accuracy standard enforced:
 
 Authoritative inventory of homelab administrative access, ports, protocols, and known credentials:
 
+> **Credential note (2026-12-14):** Password values were removed from the current file. Retrieve them from Vaultwarden and rotate anything still valid; historical Git revisions still contain the old values.
+
 | Device / Service | Host / IP / Endpoint | Protocol / Port | Username | Password / Auth Key | Verification Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Alarm Media Pi 4** | `alarm.local` (`192.168.0.103`) | SSH (22) | `alarm` | Passwordless Key (`~/.ssh/id_ed25519`) + sudo: `Kaylan38` | `VERIFIED` (Passwordless SSH active) |
-| **Obsidian LiveSync (HTTPS)** | `https://amirshomelab.duckdns.org` | HTTPS (443) | `admin` | `AmirBarry24!` (DB: `obsidian-vault`) | `VERIFIED` |
-| **Obsidian LiveSync (Internal)** | `http://192.168.0.103:5984` | HTTP (5984) | `admin` | `AmirBarry24!` (DB: `obsidian-vault`) | `VERIFIED` |
+| **Alarm Media Pi 4** | `alarm.local` (`192.168.0.103`) | SSH (22) | `alarm` | Passwordless Key (`~/.ssh/id_ed25519`) + sudo: `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` (Passwordless SSH active) |
+| **Obsidian LiveSync (HTTPS)** | `https://amirshomelab.duckdns.org` | HTTPS (443) | `admin` | `[redacted 2026-12-14; see Vaultwarden]` (DB: `obsidian-vault`) | `VERIFIED` |
+| **Obsidian LiveSync (Internal)** | `http://192.168.0.103:5984` | HTTP (5984) | `admin` | `[redacted 2026-12-14; see Vaultwarden]` (DB: `obsidian-vault`) | `VERIFIED` |
 | **Caddy Reverse Proxy** | `https://amirshomelab.duckdns.org` | HTTPS (443) | — | Let's Encrypt cert (auto, staging) | `VERIFIED` |
-| **Pi-hole DNS (TARS)** | `http://192.168.0.104/admin` | HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` |
-| **Vaultwarden** | `https://vault.amirshomelab.duckdns.org` | HTTPS (443) | — | Admin token: `AmirBarry24!` | `VERIFIED` |
+| **Pi-hole DNS (TARS)** | `http://192.168.0.104/admin` | HTTP (80) | `admin` | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` |
+| **Vaultwarden** | `https://vault.amirshomelab.duckdns.org` | HTTPS (443) | — | Admin token: `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` |
 | **Homepage** | `https://home.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `VERIFIED` |
-| **Homarr Command Center** | `https://homelab.amirshomelab.duckdns.org`<br>`http://192.168.0.103:7575/boards/homelab` | HTTPS (443)<br>HTTP (7575) | `amir` | `AmirBarry24!` | `VERIFIED` (Public view active) |
-| **TP-Link ER605 Gateway (HTTPS)** | `https://router.amirshomelab.duckdns.org`<br>`https://192.168.0.1` | HTTPS (443) | `admin` | `Kaylan38` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
-| **RealHD Switch #2 (HTTPS)** | `https://switch2.amirshomelab.duckdns.org`<br>`http://192.168.0.3` | HTTPS (443)<br>HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
+| **Homarr Command Center** | `https://homelab.amirshomelab.duckdns.org`<br>`http://192.168.0.103:7575/boards/homelab` | HTTPS (443)<br>HTTP (7575) | `amir` | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` (Public view active) |
+| **TP-Link ER605 Gateway (HTTPS)** | `https://router.amirshomelab.duckdns.org`<br>`https://192.168.0.1` | HTTPS (443) | `admin` | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
+| **RealHD Switch #2 (HTTPS)** | `https://switch2.amirshomelab.duckdns.org`<br>`http://192.168.0.3` | HTTPS (443)<br>HTTP (80) | `admin` | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
 | **Homarr Terminal HUD** | `http://192.168.0.103:7681` | HTTP/WS (7681) | — | Embedded xterm.js / SSH Key | `VERIFIED` |
 | **Actual Budget** | `https://budget.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `VERIFIED` |
 | **Linkwarden** | `https://links.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `DEPLOYED (dev image)` |
-| **Immich Web UI / App** | `http://192.168.0.103:2283` | HTTP (2283) | `amirjacksonmusic@gmail.com` | `AmirBarry24!` | `VERIFIED` |
+| **Immich Web UI / App** | `http://192.168.0.103:2283` | HTTP (2283) | `amirjacksonmusic@gmail.com` | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` |
 | **Immich PostgreSQL** | Internal Docker (`192.168.0.103`) | TCP (5432) | `postgres` | `postgres` (DB: `immich`) | `VERIFIED` |
 | **Plex Media Server** | `http://192.168.0.103:32400/web` | HTTP (32400) | Plex Account | OAuth / Plex login | `CONFIRMED` |
 | **Node Exporter** | `http://192.168.0.103:9100/metrics` | HTTP (9100) | None | Unauthenticated metrics | `VERIFIED` |
 | **TARS Autonomous Pi** | `tars.local` (`192.168.0.104`) | SSH (22) | `admin` | Passwordless Key (`~/.ssh/id_ed25519`) + Passwordless sudo | `VERIFIED` |
 | **Pi-hole DNS (TARS)** | `192.168.0.104` | DNS (53 UDP/TCP) | — | — | `VERIFIED` |
-| **TrueNAS SCALE Web UI** | `https://192.168.0.100` | HTTPS (443 / 80) | `root` (or `admin`) | `Kaylan38` | `VERIFIED` (API 2.0 Auth Pass) |
+| **TrueNAS SCALE Web UI** | `https://192.168.0.100` | HTTPS (443 / 80) | `root` (or `admin`) | `[redacted 2026-12-14; see Vaultwarden]` | `VERIFIED` (API 2.0 Auth Pass) |
 | **TrueNAS SSH** | `truenas.local` (`192.168.0.100`) | SSH (22) | `root` | Passwordless Key (`~/.ssh/id_ed25519`) | `VERIFIED` (Enabled via API 2.0, active) |
 | **ThinkPad WireGuard** | `10.10.0.3/32` | UDP (51820) | Client Peer | PrivateKey in config | `VERIFIED` (Active handshake) |
 | **iPhone WireGuard** | `10.10.0.2/32` | UDP (51820) | Client Peer | PrivateKey in iOS app | `VERIFIED` (Active handshake) |
 | **Samsung S8 Node** | `10.0.0.238` | SSH (8022) | `u0_a211` | SSH Key (`~/.ssh/s8_termux`) | `CONFIGURED` in `~/.ssh/config` |
-| **RealHD Switch #1 (HTTPS)** | https://switch1.amirshomelab.duckdns.org<br>http://192.168.0.2 | HTTPS (443)<br>HTTP (80) | dmin | AmirBarry24! | VERIFIED (Caddy TLS Ingress + Direct IP, Committed to NVRAM Flash) |
+| **RealHD Switch #1 (HTTPS)** | https://switch1.amirshomelab.duckdns.org<br>http://192.168.0.2 | HTTPS (443)<br>HTTP (80) | dmin | [redacted 2026-12-14; see Vaultwarden] | VERIFIED (Caddy TLS Ingress + Direct IP, Committed to NVRAM Flash) |
 | **Xfinity Gateway** | `http://10.0.0.1` | HTTP/HTTPS | `admin` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 | **Apple iMac Desktop** | `10.0.0.190` | VNC (5900) / SSH | macOS User | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 | **Linux Host (10.0.0.7)** | `10.0.0.7` | SSH (22) | `amir` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
@@ -430,7 +432,7 @@ TP-Link Omada ER605 v2 (10.0.0.170 WAN / 192.168.0.1 LAN)
 4. **Embedded Web Server Cookie Port-Scoping & Firmware Parser Flaw (RealHD Switch #2):**
    * *Symptom:* Entering correct credentials at `http://localhost:8888/login.cgi` (tunneled to default switch IP `192.168.2.1`) caused the login screen to flash and refresh back to an unauthenticated prompt without error.
    * *Root Cause (Security+ & RFC 6265):* Browser cookies do not isolate by port. Pre-existing development cookies scoped to `localhost` were sent in the `Cookie:` header. The embedded Realtek switch CGI parser expects `admin=` as the first token; when preceded by other cookies, it failed to parse the auth token, returned a redirect to `/login.cgi`, whose `onload` event (`SetBtnVal()`) wiped the session cookie.
-   * *Resolution & Migration:* Authenticated via scripted session, updated switch password to `AmirBarry24!`, reconfigured management IP to static `192.168.0.3` (Gateway `192.168.0.1`), and committed configuration to flash NVRAM (`save.cgi`). Switch #2 is now natively reachable at `http://192.168.0.3/` without tunneling or cookie collisions.
+   * *Resolution & Migration:* Authenticated via scripted session, updated switch password to `[redacted 2026-12-14; see Vaultwarden]`, reconfigured management IP to static `192.168.0.3` (Gateway `192.168.0.1`), and committed configuration to flash NVRAM (`save.cgi`). Switch #2 is now natively reachable at `http://192.168.0.3/` without tunneling or cookie collisions.
 
 ---
 
