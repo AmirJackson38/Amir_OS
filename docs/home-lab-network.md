@@ -31,24 +31,40 @@ The network uses a dual-router architecture separating the upstream ISP gateway 
     LAN IP: 192.168.0.1                                 - Linux Device (10.0.0.7)
     Role: Main LAN Router/Firewall                     - Intel Device (10.0.0.112)
     WireGuard VPN: UDP 51820                            - Samsung Device (10.0.0.19)
+    HTTPS: router.amirshomelab.duckdns.org (via Caddy)
              |
-             | 192.168.0.0/24 Home Lab LAN
-             v
-   REALHD SW8-25G-MGV2
-   Core LAN Switch (2.5GbE)
-   LAN IP: 192.168.0.2
-             |
-   +---------+-----------------------+-----------------------+-----------------------+
-   |                                 |                       |                       |
-   v                                 v                       v                       v
-TrueNAS Server                   TARS Raspberry Pi 4     Alarm Media Pi 4        Admin Workstation
-Dell OptiPlex 755                Node (tars.local)       Arch Linux ARM (alarm)  Amirwhitehat
-LAN IP: 192.168.0.100            LAN IP: 192.168.0.104   LAN IP: 192.168.0.103   LAN IP: 192.168.0.101*
-(Reconfiguring / Lab Node)       (TARS Face/Backend)     (2TB Ext SSD / Storage) (Workstation)
-   |                                                     |                       |
-   +--> [Legacy OptiPlex Pool]                           +--> Immich (Port 2283)  +--> CouchDB (5984)
-                                                          +--> Plex (Port 32400)  +--> Caddy HTTPS (443)
-                                                          +--> Node Exporter (Port 9100) +--> Pi-hole DNS (53)
+             +-----------------------------------------------+
+             | 192.168.0.0/24 Home Lab LAN                   | (Port 5)
+             v                                               v
+   REALHD SW8-25G-MGV2 (#1)                        REALHD SW8-25G-MGV2 (#2)
+   Core LAN Switch (2.5GbE)                        Workstation Switch (2.5GbE)
+   LAN IP: 192.168.0.2                             LAN IP: 192.168.0.3
+   HTTPS: switch1.amirshomelab.duckdns.org         HTTPS: switch2.amirshomelab.duckdns.org
+             |                                               |
+   +---------+-----------------------+                       +--> Admin Workstation
+   |                                 |                            (Amirwhitehat PC)
+   v                                 v
+TrueNAS Server                   TARS Raspberry Pi 4
+Dell OptiPlex 755                Node (tars.local)
+LAN IP: 192.168.0.100            LAN IP: 192.168.0.104
+(Reconfiguring / Lab Node)       (TARS Face/Backend, Pi-hole DNS :53)
+   |
+   |                             Alarm Media Pi 4
+   +--> [OptiPlex Pool]          Arch Linux ARM (alarm)
+                                 LAN IP: 192.168.0.103
+                                 (2TB Ext SSD / Storage & Cloud Engine)
+                                 +--> Homarr Command Center (:7575) & Terminal HUD (:7681)
+                                 |    HTTPS: homelab.amirshomelab.duckdns.org
+                                 +--> Caddy TLS Ingress Reverse Proxy (:80/443)
+                                 |    Certificates: DuckDNS DNS-01 ACME Let's Encrypt
+                                 +--> CouchDB / Obsidian LiveSync (:5984)
+                                 |    HTTPS: amirshomelab.duckdns.org
+                                 +--> Vaultwarden Password Manager (:80)
+                                 |    HTTPS: vault.amirshomelab.duckdns.org
+                                 +--> Actual Budget (:5006)
+                                 |    HTTPS: budget.amirshomelab.duckdns.org
+                                 +--> Immich Web/App (:2283) & Postgres (:5432)
+                                 +--> Plex Media Server (:32400)
 ```
 
 ---
@@ -90,14 +106,14 @@ Data accuracy standard enforced:
 | **TP-Link Omada ER605 v2** | Enterprise Multi-WAN Router | WAN: `10.0.0.170`<br>LAN: `192.168.0.1` | — | `CONFIRMED` | LAN Router, Firewall, WireGuard VPN Server. Web UI: `https://192.168.0.1` (`admin` / `Kaylan38`). |
 | **RealHD 2.5GbE Switch #1** | RealHD SW8-25G-MGV2 | `192.168.0.2` | `1C:2A:A3:2F:2B:73` | `CONFIRMED` | 8-Port 2.5GbE Managed Core Switch. Connected to ER605 LAN. Web UI: `http://192.168.0.2/` (`admin` / `AmirBarry24!`). |
 | **RealHD 2.5GbE Switch #2** | RealHD SW8-25G-MGV2 | `192.168.0.3` | `1C:2A:A3:2F:2B:43` | `CONFIRMED` | 8-Port 2.5GbE Switch serving Work PC. Connected to ER605 Port 5. Web UI: `http://192.168.0.3/` (`admin` / `AmirBarry24!`). Reconfigured from default `192.168.2.1`, committed to flash. |
-| **TrueNAS / Lab Node** | Dell OptiPlex 755 (Serial: `HQRN4H1`) | `192.168.0.100` | Interface: `enp0s25` | `CONFIRMED` | TrueNAS SCALE 24.04.2.5. Intel Core 2 Duo E6550 (2C/2.33GHz), ~6GB RAM, 80GB boot HDD + 320GB data HDD. Web UI: `https://192.168.0.100` (`root` / `Kaylan38`). SSH: Disabled. Target: Re-provision as Container Lab. |
+| **TrueNAS / Lab Node** | Dell OptiPlex 755 (Serial: `HQRN4H1`) | `192.168.0.100` | `00:21:9B:4C:5E:B7` (enp0s25) | `CONFIRMED` | TrueNAS SCALE 24.04.2.5. Intel Core 2 Duo E6550 (2C/2.33GHz), ~6GB RAM, 80GB boot HDD + 320GB data HDD. Web UI: `https://192.168.0.100` (`root` / `Kaylan38`). SSH: Disabled. Target: Re-provision as Container Lab. |
 | **Alarm Media Pi 4** | Raspberry Pi 4 Model B (4GB) | `192.168.0.103` | `2C:CF:67:7D:BE:9C` (eth)<br>`2C:CF:67:7D:BE:9F` (wlan) | `CONFIRMED` | Arch Linux ARM (`alarm`). Media & Cloud server. 2TB Lexar SSD ext4 at `/mnt/storage`. Hosts Immich (`:2283`), Plex (`:32400`), Node Exporter (`:9100`), **Obsidian LiveSync CouchDB (`:5984`)**, **Caddy reverse proxy (`:80/443`)**. SSH: `alarm` / `Kaylan38`. |
 | **Apple iMac / Mac** | Apple Desktop | `10.0.0.190` | `EC:35:86:52:A2:7C` | `CONFIRMED` | Apple MAC Vendor. Open ports: Kerberos (88), EPPC (3031), Apple Remote Desktop VNC (5900), 6881, 49152. |
 | **Linux Device** | Unknown SBC / PC | `10.0.0.7` | Interface: `wlan0` | `UNKNOWN` | `wlan0` UP (`10.0.0.7`), `eth0` DOWN. Pending identity confirmation (potential Pi on Wi-Fi). |
 | **Intel System** | Intel Hardware | `10.0.0.112` | `9C:FC:E8:30:18:3A` | `UNKNOWN` | Intel MAC Vendor. TCP 9002 (WebSocket++ 0.8.2). **NOT TrueNAS**. |
 | **Samsung Device** | Samsung Hardware | `10.0.0.19` | `70:09:71:8A:F5:4C` | `UNKNOWN` | Samsung MAC Vendor. Open ports: 4000, 8001, 8002, 8080 (HTTP), 9080. Likely Smart TV or Mobile. |
-| **TARS Raspberry Pi 4** | RPi 4 4GB/8GB | `192.168.0.104` | `2C:CF:67:50:AB:4B` | `CONFIRMED` | TARS Autonomous Node (`tars.local`). Docker Node: `tars_backend` (:8080), TSE FastAPI (:8000), Postgres (:5432), DuckDNS, **Pi-hole DNS (53)**. Ethernet to switch. DHCP lease; reserve on ER605. |
-| **Admin Workstation** | Amirwhitehat Windows PC | `192.168.0.101`* | — | `PREVIOUSLY DOCUMENTED` | Workstation used for SSH management & Nmap scans (currently operating on Wi-Fi `10.0.0.x` segment). |
+| **TARS Raspberry Pi 4** | Raspberry Pi 4 Model B (4GB; 3.7 GiB usable, verified 2026-12-14) | `192.168.0.104` | `2C:CF:67:50:AB:4B` | `CONFIRMED` | TARS Autonomous Node (`tars.local`). Docker Node: `tars_backend` (:8080), TSE FastAPI (:8000), Postgres (:5432), DuckDNS, **Pi-hole DNS (53)**. Ethernet to switch. DHCP lease; reserve on ER605. |
+| **Admin Workstation** | Amirwhitehat Windows PC | `192.168.0.101`* | `E4:5E:37:BE:73:82` (Wi-Fi) / `00:2B:67:64:77:5A` (Ethernet) | `PREVIOUSLY DOCUMENTED` | Workstation used for SSH management & Nmap scans (currently operating on Wi-Fi `10.0.0.x` segment). |
 
 ---
 
@@ -288,7 +304,11 @@ Data accuracy standard enforced:
       - `vaultwarden:80` → `https://vault.amirshomelab.duckdns.org` (Vaultwarden)
       - `homepage:3000` → `https://home.amirshomelab.duckdns.org` (Homepage dashboard)
       - `linkwarden:3000` → `https://links.amirshomelab.duckdns.org` (Linkwarden bookmarks)
-      - `actual-budget:5006` → `https://budget.amirshomelab.duckdns.org` (Actual Budget)
+      - ctual-budget:5006 → https://budget.amirshomelab.duckdns.org (Actual Budget)
+      - homarr:7575 → https://homelab.amirshomelab.duckdns.org (Homarr Command Center)
+      - https://192.168.0.1:443 → https://router.amirshomelab.duckdns.org (TP-Link ER605 Gateway - LAN/WireGuard protected)
+      - http://192.168.0.3:80 → https://switch2.amirshomelab.duckdns.org (RealHD Switch #2 - LAN/WireGuard protected)
+      - http://192.168.0.2:80 → https://switch1.amirshomelab.duckdns.org (RealHD Switch #1 - LAN/WireGuard protected)
    * **TLS:** Let's Encrypt via DNS-01 challenge using DuckDNS API (token in env)
    * **Auto-renewal:** Managed by Caddy (certs in `/data` volume)
    * **Ports Published:** `80:80`, `443:443` (requires Xfinity Gateway port forward 443 → 10.0.0.170 → ER605 → 192.168.0.103)
@@ -306,6 +326,13 @@ Data accuracy standard enforced:
    * **Public URL:** `https://home.amirshomelab.duckdns.org`
    * **Config:** `/mnt/storage/services/homepage/config/` (services.yaml, settings.yaml)
    * **Docker Socket:** Mounted for auto-discovery of labeled containers
+
+7a. **Homarr Command Center & Terminal HUD** (`/mnt/storage/services/homarr/`):
+   * **Container:** `homarr` (`ghcr.io/homarr-labs/homarr:latest`) + `homarr-terminal` (`ttyd:alpine`)
+   * **LAN Endpoints:** `http://192.168.0.103:7575/boards/homelab` (Homarr) | `http://192.168.0.103:7681` (Terminal HUD)
+   * **Config / DB:** `/mnt/storage/services/homarr/appdata/` (SQLite `db.sqlite`, custom cyber-glassmorphism CSS)
+   * **Auth:** User: `amir` | Password: `AmirBarry24!` (Public LAN viewing enabled)
+   * **Features:** Mapped 1:1 against homelab topology, integrated SSH jump menu, container monitor, and live telemetry
 
 8. **Actual Budget** (`/mnt/storage/services/actual-budget/`):
    * **Container:** `actual-budget` (`actualbudget/actual-server:latest`)
@@ -333,6 +360,10 @@ Authoritative inventory of homelab administrative access, ports, protocols, and 
 | **Pi-hole DNS (TARS)** | `http://192.168.0.104/admin` | HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` |
 | **Vaultwarden** | `https://vault.amirshomelab.duckdns.org` | HTTPS (443) | — | Admin token: `AmirBarry24!` | `VERIFIED` |
 | **Homepage** | `https://home.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `VERIFIED` |
+| **Homarr Command Center** | `https://homelab.amirshomelab.duckdns.org`<br>`http://192.168.0.103:7575/boards/homelab` | HTTPS (443)<br>HTTP (7575) | `amir` | `AmirBarry24!` | `VERIFIED` (Public view active) |
+| **TP-Link ER605 Gateway (HTTPS)** | `https://router.amirshomelab.duckdns.org`<br>`https://192.168.0.1` | HTTPS (443) | `admin` | `Kaylan38` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
+| **RealHD Switch #2 (HTTPS)** | `https://switch2.amirshomelab.duckdns.org`<br>`http://192.168.0.3` | HTTPS (443)<br>HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` (Caddy TLS Ingress + Direct IP) |
+| **Homarr Terminal HUD** | `http://192.168.0.103:7681` | HTTP/WS (7681) | — | Embedded xterm.js / SSH Key | `VERIFIED` |
 | **Actual Budget** | `https://budget.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `VERIFIED` |
 | **Linkwarden** | `https://links.amirshomelab.duckdns.org` | HTTPS (443) | — | — | `DEPLOYED (dev image)` |
 | **Immich Web UI / App** | `http://192.168.0.103:2283` | HTTP (2283) | `amirjacksonmusic@gmail.com` | `AmirBarry24!` | `VERIFIED` |
@@ -346,9 +377,7 @@ Authoritative inventory of homelab administrative access, ports, protocols, and 
 | **ThinkPad WireGuard** | `10.10.0.3/32` | UDP (51820) | Client Peer | PrivateKey in config | `VERIFIED` (Active handshake) |
 | **iPhone WireGuard** | `10.10.0.2/32` | UDP (51820) | Client Peer | PrivateKey in iOS app | `VERIFIED` (Active handshake) |
 | **Samsung S8 Node** | `10.0.0.238` | SSH (8022) | `u0_a211` | SSH Key (`~/.ssh/s8_termux`) | `CONFIGURED` in `~/.ssh/config` |
-| **TP-Link ER605 Router** | `https://192.168.0.1` / `10.0.0.170` | HTTPS / HTTP | `admin` | `Kaylan38` | `CONFIRMED` |
-| **RealHD 2.5GbE Switch #1** | `http://192.168.0.2/` | HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` (Port 80 confirmed active) |
-| **RealHD 2.5GbE Switch #2** | `http://192.168.0.3/` | HTTP (80) | `admin` | `AmirBarry24!` | `VERIFIED` (Port 5 on ER605, LAN IP & NVRAM saved) |
+| **RealHD Switch #1 (HTTPS)** | https://switch1.amirshomelab.duckdns.org<br>http://192.168.0.2 | HTTPS (443)<br>HTTP (80) | dmin | AmirBarry24! | VERIFIED (Caddy TLS Ingress + Direct IP, Committed to NVRAM Flash) |
 | **Xfinity Gateway** | `http://10.0.0.1` | HTTP/HTTPS | `admin` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 | **Apple iMac Desktop** | `10.0.0.190` | VNC (5900) / SSH | macOS User | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 | **Linux Host (10.0.0.7)** | `10.0.0.7` | SSH (22) | `amir` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
@@ -410,12 +439,14 @@ TP-Link Omada ER605 v2 (10.0.0.170 WAN / 192.168.0.1 LAN)
 1. **Host Verification (Device `10.0.0.7`):**
    * SSH or physically check device hostname (`hostname`) and serial/model to determine if it is the Raspberry Pi 4 on Wi-Fi or a secondary Linux node.
 
-2. **DHCP Reservation Implementation:**
+2. **DHCP Reservation Implementation:** ✅ **COMPLETE** (2026-10-11)
    * Configure static DHCP reservations on TP-Link Omada ER605 v2:
-      * TrueNAS Server → `192.168.0.100` (MAC based)
-      * TARS Raspberry Pi (`tars`) → `192.168.0.104` (MAC: `2C:CF:67:50:AB:4B`)
-      * Alarm Media Pi 4 (`alarm`) → `192.168.0.103` (MAC: `2C:CF:67:7D:BE:9C`)
-      * Admin Workstation → MAC based reservation
+      * TrueNAS Server → `192.168.0.100` (MAC: `00:21:9B:4C:5E:B7`) — dhclient
+      * TARS Raspberry Pi (`tars`) → `192.168.0.104` (MAC: `2C:CF:67:50:AB:4B`) — NetworkManager
+      * Alarm Media Pi 4 (`alarm`) → `192.168.0.103` (MAC: `2C:CF:67:7D:BE:9C`) — systemd-networkd (end0)
+      * Admin Workstation → `192.168.0.101` (MAC: `00:2B:67:64:77:5A` Ethernet) — Windows DHCP
+   * Verified: All 3 Pis renewed and show **Permanent** in ER605 Client List
+   * Switches (`.2`, `.3`) static on-device — not DHCP
 
 3. **Identification of Unmapped Devices:**
    * Inspect DHCP lease table on Xfinity Gateway for MAC addresses `9C:FC:E8:30:18:3A` (Intel `10.0.0.112`) and `70:09:71:8A:F5:4C` (Samsung `10.0.0.19`).

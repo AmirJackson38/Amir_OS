@@ -1,39 +1,40 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-10-01",
-  "generator": "Maintained component index; memory retention governed by MEMORY_PROTOCOL.md",
+  "generatedAt": "2026-12-14",
+  "generator": "Non-authoritative component index (not an instruction loader). Entrypoints: START_HERE.md and AGENTS.md; memory retention and ownership: MEMORY_PROTOCOL.md",
   "amirOS": {
     "version": "0.9.0",
     "name": "Amir OS — portable collaboration and project continuity"
   },
+  "usage": "Skills and workflows are optional portable documents; no client discovers them automatically from this repository. Authority and client wiring: START_HERE.md and AGENT_ENTRYPOINTS.md.",
   "configs": [
     {
       "id": "agent-rules",
       "path": "AGENT_RULES.md",
       "version": "1.0.0",
       "type": "config",
-      "priority": "core"
+      "priority": "legacy_pointer"
     },
     {
       "id": "boot-precedence",
       "path": "BOOT_PRECEDENCE.md",
       "version": "1.0.0",
       "type": "config",
-      "priority": "core"
+      "priority": "legacy_pointer"
     },
     {
       "id": "boot",
       "path": "Boot.md",
       "version": "1.0.0",
       "type": "config",
-      "priority": "core"
+      "priority": "legacy_pointer"
     },
     {
       "id": "agents-global",
       "path": ".agents/AGENTS_GLOBAL.md",
       "version": "1.0.0",
       "type": "config",
-      "priority": "personality"
+      "priority": "shared_pointer"
     }
   ],
   "skills": [
@@ -135,7 +136,7 @@
     {
       "id": "health_check",
       "path": "tools/health_check.py",
-      "description": "System health and manifest validation"
+      "description": "Repository, manifest and memory-size audit; not live health proof"
     },
     {
       "id": "character_limiter",
@@ -145,7 +146,7 @@
     {
       "id": "continuity_bootstrap_v2",
       "path": "tools/continuity_bootstrap_v2.py",
-      "description": "Bounded context view, stdout by default"
+      "description": "Bounded read-only continuity view, stdout by default"
     },
     {
       "id": "memory_compactor",
@@ -155,7 +156,7 @@
     {
       "id": "project_autodiscovery",
       "path": "tools/project_autodiscovery.py",
-      "description": "Project auto-discovery"
+      "description": "Legacy discovery helper; can rewrite memory/PROJECT_REGISTRY.md. Not used by the current view-only workflow; do not run without explicit instruction"
     }
   ],
   "memory": [
@@ -198,12 +199,6 @@
       "id": "bootstrap",
       "path": "memory/BOOTSTRAP_v2.md",
       "role": "historical_reference"
-    },
-    {
-      "id": "context-packet",
-      "path": "memory/CONTEXT_PACKET.md",
-      "role": "generated_optional",
-      "contextBudget": 6000
     }
   ]
 }

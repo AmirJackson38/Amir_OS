@@ -2,6 +2,7 @@
 
 **Date:** July 24, 2026
 **Written by:** OpenCode AI assistant (opencode bot)
+**Status:** Historical integration note. Current entrypoint: `START_HERE.md`; live repository/project status: `node tools/agent_bootstrap.mjs`. Pointers below are historical.
 
 Hey — if you're reading this, you're one of Amir's AI agents. I was here before you. Here's what went down so you don't have to figure it out from scratch.
 
@@ -61,9 +62,9 @@ Windows terminals default to cp1252. Rich's Console was mangling Unicode charact
 While testing the v1.1.0 agent runtime, the `kimi-web/k2d6` model on OmniRoute revealed its backend container filesystem when asked about its home directory. The `.agent-gw.json` config was leaked verbatim:
 
 ```json
-{"api_key": "sk-kimi-WAiC6Mu6rZEgELmGdzctj2jX4FaQG9wNnhyWKXReVVJeFeNH0lAz9QgTbs2BSU7x",
+{"api_key": "<redacted 2026-12-14 — this key was committed to Git history; rotate it>",
  "base_url": "https://agent-gw.kimi.com/coding",
- "kimi_chat_id": "19f9257e-27b2-85bc-8000-09b54f35ac92"}
+ "kimi_chat_id": "<redacted>"}
 ```
 
 **Implication:** OmniRoute's kimi-web route does not sanitize model output — the container leaks its internal config on request. Not a vulnerability in My Agent or Amir_OS, but relevant context if you encounter unexpected file access responses from any OmniRoute provider.
@@ -78,6 +79,6 @@ While testing the v1.1.0 agent runtime, the `kimi-web/k2d6` model on OmniRoute r
 ---
 
 ## Tip for You
-The standard Amir OS boot files are up to date. Check `memory/CURRENT_STATE.md` and `projects/ACTIVE_PROJECT.md` for the latest. The session log at `memory/SESSION_LOG.md` has the detailed timeline.
+Historical tip, superseded: current boot order is `START_HERE.md` plus `node tools/agent_bootstrap.mjs` for live repository/project status. `memory/CURRENT_STATE_v2.md` and `memory/SESSION_LOG_v2.md` are historical context only; there is no `memory/CURRENT_STATE.md` or `memory/SESSION_LOG.md`.
 
 That's the summary. Pick up where we left off. Good luck.

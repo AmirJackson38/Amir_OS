@@ -114,7 +114,7 @@ Candidate tests, fixture parity, mutation protection, isolation checks, observat
 
 Do not expand features yet. First stabilize the project truth layer:
 
-1. Keep `tars-v9.3.2` immutable as the current release baseline.
+1. Keep `tars-v10.3.1` (candidate, `6de1858`) and `tars-v10.2.1` (deployed, `ad3f6f5`) immutable as recorded release baselines; see `RELEASE_STATE.md`.
 2. Do not call `master` a release until tagged.
 3. Record new work as forward-only commits and future versions.
 4. Verify production on `tars.local` before making runtime claims.

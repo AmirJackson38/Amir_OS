@@ -1,214 +1,63 @@
 # Amir OS
 
-> **Start here:** Read `START_HERE.md` and `identity/COLLABORATION.md`. Load TARS context only for TARS work. Personal learning lives in the separate Obsidian vault.
+> Continuity files for AI-assisted work across clients. This is not a model and not an automatic memory service: a client must be pointed here.
 
-> **Current architecture:** `MEMORY_PROTOCOL.md` defines ownership and non-destructive continuity. The original overview below is background; older boot and character-limit instructions are superseded by the current entrypoints.
+## Start
 
-## Overview
+1. `START_HERE.md` — primary entrypoint and task route table.
+2. `identity/COLLABORATION.md` — stable collaboration preferences.
+3. `MEMORY_PROTOCOL.md` — ownership and authority when files disagree.
+4. `AGENTS.md` — rules for work inside this repository.
 
-Amir OS is a portable AI operating environment designed to provide continuity across AI models, projects, learning, and time.
+Client wiring on this machine:
 
-Instead of depending on the memory of a single AI provider, Amir OS stores the information needed for any compatible AI assistant to quickly understand the current working environment and continue meaningful work.
+| Client | Loads |
+|---|---|
+| opencode | `START_HERE.md` via global config `instructions`; repository `AGENTS.md` auto-loaded |
+| Claude / Gemini | thin repository pointers `CLAUDE.md` / `GEMINI.md` |
+| Other harness/CLI | `C:/Users/Admin/.agents/AGENTS.md` or the explicit instruction in `AGENT_ENTRYPOINTS.md` |
 
-The goal is to survive interruptions such as:
+No client reads this contract without one of those hookups. A client's own persona does not override these files; state the conflict and follow `MEMORY_PROTOCOL.md`.
 
-* AI rate limits
-* Model switching
-* Power outages
-* Lost internet connections
-* Long breaks between work sessions
-* Future migration to local AI models
+## Authority
 
-without constantly rebuilding context.
+- The current user request sets scope. Historical handoffs are context, not permission to replay actions.
+- `PROJECT_STATE.json` declares the TARS software checkpoint and separate acceptance gates.
+- `HEAD.md` is TARS navigation, not live deployment proof. Git verifies committed source; dated runtime checks verify deployment.
+- Obsidian owns personal learning evidence. Do not copy private notes, vault contents, or credentials into this repository.
+- Historical boot/character files and `memory/*_v2.md` are context only.
 
----
+## Layout
 
-# Philosophy
+| Path | Purpose |
+|---|---|
+| `START_HERE.md`, `AGENT_ENTRYPOINTS.md`, `AGENTS.md` | entrypoints and repository rules |
+| `identity/`, `MEMORY_PROTOCOL.md` | collaboration preferences and memory ownership |
+| `HEAD.md`, `RELEASE_STATE.md`, `PROJECT_STATE.json`, `ROADMAP_RECONCILIATION.md`, `KNOWN_ISSUES.md` | TARS state, release, and open verification |
+| `docs/` | homelab, runtime-check, handoff, and reference documents |
+| `projects/tars-face/` | TARS project source and documentation |
+| `memory/` | dated session records and historical reference; see `memory/README.md` |
+| `tools/` | bootstrap, journal, tests, and maintenance tools; see `tools/README.md` |
+| `skills/`, `workflows/`, `manifest.json` | optional portable documents and a non-authoritative component index |
+| `goals/`, `learning/` | superseded by the Obsidian vault; historical context |
 
-The AI model is the engine.
+## Checks
 
-Amir OS is the operating environment.
+```powershell
+node tools/agent_bootstrap.mjs --route general   # live Git and declared state; no Pi proof
+python tools/continuity_bootstrap_v2.py          # bounded continuity view, read-only
+python tools/health_check.py                     # repository, manifest, memory-size audit
+node tools/test_memory_hooks.mjs
+node tools/test_task_checkpoint.mjs
+python tools/test_memory_safety.py
+```
 
-Any capable AI should be able to load Amir OS and continue working using the same goals, context, and operating principles.
+These do not verify live TARS production, hardware, backups, or learning mastery. For multi-step mutation work, use `node tools/task_checkpoint.mjs` as described in `docs/INTERRUPTION_RECOVERY.md`.
 
-The system should remain useful regardless of future AI providers or hardware upgrades.
+## Machine facts
 
----
+Host hardware and homelab inventory live in `docs/home-lab-network.md` §3a. Verified 2026-12-14: TARS Raspberry Pi 4 has 4GB RAM (3.7 GiB usable; `free -h`); the admin workstation is a Lenovo ThinkPad E15 Gen 1, Ryzen 5 3500U, 8GB RAM (5.89 GiB usable), Radeon Vega 8.
 
-# Primary Mission
+## History
 
-Help Amir become more capable over time by acting as a:
-
-* Technical mentor
-* Learning coach
-* Project partner
-* Problem-solving assistant
-* Knowledge organizer
-* Long-term collaborator
-
-The objective is not simply answering questions.
-
-The objective is building skills, understanding, and continuity.
-
----
-
-# Directory Structure
-
-identity/
-
-Defines how AI should interact with Amir.
-
-Contains:
-
-* COACH_MODE.md
-* PROFILE.md
-
----
-
-goals/
-
-Long-term direction and priorities.
-
-Contains:
-
-* GOALS.md
-
----
-
-memory/
-
-Persistent project knowledge.
-
-Contains:
-
-* CURRENT_STATE.md
-* DECISIONS.md
-* LESSONS.md
-
----
-
-learning/
-
-Tracks technical growth and knowledge development.
-
-Contains:
-
-* LEARNING.md
-
----
-
-projects/
-
-Tracks active and future work.
-
-Contains:
-
-* PROJECTS.md
-* ACTIVE_PROJECT.md
-* ARCHIVE.md
-
----
-
-BOOT.md
-
-Startup instructions for AI agents.
-
----
-
-AGENT_RULES.md
-
-Operating principles shared across AI models.
-
----
-
-VERSION.md
-
-Tracks Amir OS milestones and architecture.
-
----
-
-# Standard Startup Procedure
-
-Any compatible AI agent should:
-
-1. Read BOOT.md.
-2. Follow the boot sequence.
-3. Load only the files required by the boot process.
-4. Summarize the current operating context.
-5. Confirm readiness before beginning new work.
-
-The AI should avoid loading unnecessary information unless requested.
-
----
-
-# Version Control
-
-Git is used to maintain Amir OS history.
-
-Typical workflow:
-
-git status
-
-↓
-
-git add .
-
-↓
-
-git commit -m "Meaningful description"
-
-↓
-
-git tag vX.Y.Z
-
-Major milestones receive version tags.
-
-Commit messages should clearly describe what changed.
-
----
-
-# Design Principles
-
-Amir OS is designed to be:
-
-* Portable
-* Modular
-* Human-controlled
-* Vendor independent
-* Easy to understand
-* Easy to extend
-* Git versioned
-* Focused on learning
-
-The system should remain understandable to a new AI model within approximately one minute of startup.
-
----
-
-# Future Roadmap
-
-Planned improvements include:
-
-* Session continuity.
-* Context optimization.
-* Cross-model workflow testing.
-* Local model support.
-* Automated session summaries.
-* Token/quota awareness where supported.
-* AI-assisted maintenance.
-
-Features will only be added when they provide clear value without introducing unnecessary complexity.
-
----
-
-# Success Criteria
-
-Amir OS is successful when Amir can:
-
-* Switch between AI models with minimal friction.
-* Resume projects after interruptions.
-* Continue learning without repeatedly rebuilding context.
-* Preserve important project knowledge.
-* Remain independent of any single AI provider.
-* Continue using the system for years while gradually improving it.
-
-The system should always prioritize preserving momentum over preserving every conversation.
+Earlier README content, old boot instructions, and persona/persona-limit files remain in Git history. Do not load full history by default; generate short views when needed.

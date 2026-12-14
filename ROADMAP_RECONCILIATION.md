@@ -1,6 +1,6 @@
 # TARS roadmap reconciliation
 
-Reviewed: 2026-10-01. Declared workstream: PROJECT_STATE.json. Navigation: HEAD.md.
+Reviewed: 2026-10-01; release/deployment facts rechecked 2026-10-06. Declared workstream: PROJECT_STATE.json. Navigation: HEAD.md.
 
 ## Current software checkpoint: Phase 10.3.1
 
@@ -16,7 +16,7 @@ Software progress into Phase 10 does not erase this gate and does not mean the w
 
 ## Release and deployment
 
-Latest release remains tars-v9.3.2. On 2026-10-01 the Pi checkout, container, and health provenance agreed at ad3f6f5, before candidate checkpoint 6de1858. See RELEASE_STATE.md and the dated runtime receipt.
+Declared release state (rechecked 2026-10-06): candidate baseline `tars-v10.3.1` at `6de1858`; deployed runtime `tars-v10.2.1` at `ad3f6f5`. On the 2026-10-06 check the Pi checkout, container, and `/health` provenance agreed at `ad3f6f5`. See `RELEASE_STATE.md` and `docs/FOUNDATION_RUNTIME_CHECK_2026-10-06.md`.
 
 ## Later proposals
 

@@ -4,6 +4,8 @@ Portable entrypoint: `START_HERE.md`. Stable collaboration preferences: `identit
 
 On Windows, the repository is `C:/Users/Admin/Documents/Amir_OS`. The shared pointer is `C:/Users/Admin/.agents/AGENTS.md`. Claude and Gemini repository pointers route to the same contract.
 
+Known wiring on this machine: opencode's global config injects `START_HERE.md` through `instructions`, and this repository's `AGENTS.md` is auto-loaded inside it. Clients without config support use the shared pointer or the explicit instruction below. No client reads this contract automatically without one of those hookups.
+
 For a new client, explicitly provide this instruction:
 
 > Read C:/Users/Admin/Documents/Amir_OS/START_HERE.md and follow the route relevant to my request. Tell me if you cannot access it.
