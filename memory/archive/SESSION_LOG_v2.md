@@ -2,10 +2,25 @@
 
 > **Historical context only:** Current project truth is maintained in root `HEAD.md`. Use this file as a chronological flight recorder, not as authority for current version, phase, release, or production runtime.
 
-**Last Updated:** October 10, 2026
+**Last Updated:** October 19, 2026
 **Character Budget:** 2,500 chars | **Status:** ✅ Within limit
 
 ---
+
+## Session 2026-10-19
+
+**Start Time:** 2026-10-19 20:19 CDT (Completed 23:59 CDT)
+**Status:** Completed
+**Objective:** Homarr Command Center Deployment, Diagnostics, and Caddy Hardware/Dashboard HTTPS Ingress Expansion
+
+### Handoff Entry
+* **Container Deployment & Engine Fix:** Deployed Homarr v1 on Alarm Pi (192.168.0.103:7575) with persistent SSD volume (/mnt/storage/services/homarr/appdata) and Docker socket. Added NODE_OPTIONS=--insecure-http-parser to resolve TP-Link ER605 non-standard header parsing (HPE_INVALID_CONTENT_LENGTH), restoring green health pings on ER605 Gateway and WireGuard cards.
+* **Terminal HUD & Grid:** Built custom homarr-terminal (ttyd:alpine) on port 7681 with host SSH key mounting. Expanded Terminal HUD on Row 1 to full 10-column widescreen width (x=0, y=2, w=10, h=4). Deployed balanced 10-column layout: Row 0 (Clock, Weather, Calendar), Rows 2-5 (20 apps in 4 categorized zones). 100% valid CDN icons, 4K UHD dark aesthetic, drag/edit permissions seeded.
+* **Caddy Hardware & Dashboard HTTPS Ingress:**
+  - Expanded Caddyfile on Alarm Pi (192.168.0.103) to terminate TLS for homelab.amirshomelab.duckdns.org (homarr:7575), router.amirshomelab.duckdns.org (192.168.0.1), switch2.amirshomelab.duckdns.org (192.168.0.3), and switch1.amirshomelab.duckdns.org (192.168.0.2).
+  - Strict security: Added @internal CIDR matching (192.168.0.0/24, 10.10.0.0/24, 10.0.0.0/24, 127.0.0.1, 172.16.0.0/12) with handle { abort } to ensure network hardware GUIs are never reachable from the public internet. Direct hardware IPs remain 100% untouched as unalterable fallbacks.
+  - Let's Encrypt certificates obtained via DuckDNS DNS-01 challenge. Windows hosts file mapped to 192.168.0.103. Verified HTTP 200 OK across homelab, router, and switch 2 endpoints. Homarr SQLite DB updated (app.href to HTTPS, retaining internal health pings).
+* **Records Updated:** Updated docs/home-lab-network.md (topology ASCII diagram, reverse proxy targets, credentials matrix), memory/STAGING_INTENT.md, and created memory/SESSION_2026-10-19.md.
 
 ## Session 2026-10-10
 

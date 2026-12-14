@@ -2,18 +2,15 @@
 
 Non-authoritative map. `MEMORY_PROTOCOL.md` governs ownership and authority. Files here are records and historical context, not automatic load candidates.
 
-## Read when relevant
+## Layout
 
 - `FOUNDATION_HANDOFF.md` — foundation repair handoff; verify its status against files before acting.
-- `OPENCODE_INTEGRATION.md` — historical integration note. The leaked key was redacted in the working tree on 2026-12-14; it remains in Git history and must be rotated. Pointers in that file are historical.
-- `PROJECT_REGISTRY.md` — historical project registry. `tools/project_autodiscovery.py` can rewrite it; that tool is legacy and not part of the current view-only workflow.
-- `CURRENT_STATE_v2.md`, `ACTIVE_PROJECT_v2.md`, `DECISIONS_v2.md`, `LESSONS_v2.md`, `SESSION_LOG_v2.md`, `BOOTSTRAP_v2.md` — historical reference.
-- `STAGING_INTENT.md` — historical intent and research. Large; not permission to replay migrations.
-- `SESSION_*.md` — dated session records. Some are working-tree notes that are not committed; Git status is authoritative for committed versus uncommitted state. Preserve them; do not move or rewrite records without an explicit decision.
+- `sessions/SESSION_*.md` — dated session records. Preserve them; do not rewrite records without an explicit decision.
+- `archive/` — historical `*_v2.md` snapshots (`CURRENT_STATE_v2.md`, `DECISIONS_v2.md`, `LESSONS_v2.md`, `SESSION_LOG_v2.md`, `BOOTSTRAP_v2.md`, `ARCHITECTURE_AUDIT_v2.md`), `SESSION_LOG_ARCHIVE.md`, `PROJECT_REGISTRY.md`, `OPENCODE_INTEGRATION.md`, `HEAD.md`, and `STAGING_INTENT.md`. (`projects/ACTIVE_PROJECT_v2.md` is the retained historical active-project record.)
 
 ## Adding a record
 
-Write a dated `SESSION_YYYY-MM-DD_<TOPIC>.md` with task/scope, outcome, evidence, remaining uncertainty, and next action. Keep raw history; create short derived views instead of truncating sources.
+Write a dated `memory/sessions/SESSION_YYYY-MM-DD_<TOPIC>.md` with task/scope, outcome, evidence, remaining uncertainty, and next action. Keep raw history; create short derived views instead of truncating sources.
 
 ## Pipeline
 

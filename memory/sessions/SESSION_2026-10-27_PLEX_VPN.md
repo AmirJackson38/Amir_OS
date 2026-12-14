@@ -1,0 +1,7 @@
+# Plex access over WireGuard — 2026-10-27
+
+- Task: Restore Plex GUI and investigate a durable VPN endpoint.
+- Observed: Workstation Wi-Fi is on `10.0.0.0/24`; Plex is on `192.168.0.103:32400`. WireGuard initially used `192.168.0.103:51820` as its peer endpoint; the tunnel had no handshake. The homelab router at `10.0.0.170:443` was reachable, and a temporary endpoint of `10.0.0.170:51820` restored the tunnel and Plex HTTP 200.
+- Observed: Public DNS (`1.1.1.1`) resolved `amirshomelab.duckdns.org` to `98.40.162.202`. A temporary live endpoint at that IP also got a fresh WireGuard handshake and Plex HTTP 200. Setting the live peer endpoint by hostname instead resolved to `192.168.0.103` due to the workstation's Windows hosts entry, so it was reverted to the working public IP.
+- Current state: Live WireGuard peer endpoint is `98.40.162.202:51820`; this is not persisted and the public IP may change. Persistent tunnel configuration is protected by Windows ACL; direct read was denied. No saved tunnel or hosts-file change was made.
+- Next action: Back up Windows hosts and remove *only* `amirshomelab.duckdns.org` from the `192.168.0.103` mapping (retain other names). In the WireGuard GUI, edit the `Wireguard` tunnel's `[Peer] Endpoint` to `amirshomelab.duckdns.org:51820`, save, reactivate, then verify the resolved endpoint, fresh handshake and Plex UI. Check local reverse-proxy URLs that formerly depended on the hosts override.

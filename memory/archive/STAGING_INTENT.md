@@ -7,6 +7,126 @@
 
 ## Active Staged Action
 
+*None currently active. Homarr Dashboard deployment, health ping repairs, and Caddy HTTPS reverse proxy expansion for network hardware & dashboards fully verified.*
+
+---
+
+## Completed Actions Archive
+
+- **Timestamp:** 2026-10-19 23:48 CDT (Completed 23:59 CDT)
+- **Target Component:** Caddy Reverse Proxy Hardware & Dashboard HTTPS Ingress Expansion
+- **Problem Statement & Risk Mitigation:**
+  - Amir requested adding HTTPS proxying for core network hardware (TP-Link ER605 router, RealHD switches) and Homarr dashboard via Caddy, with strict constraints:
+    1. Zero risk of locking out of router or switches.
+    2. Zero conflicts with existing homelab endpoints (Obsidian CouchDB, Vaultwarden, Actual Budget).
+    3. Zero exposure of management GUIs to the public internet.
+  - Mitigation & Verification:
+    - Direct physical IPs (https://192.168.0.1, http://192.168.0.3) remain 100% unchanged on the hardware. Caddy acts purely as an additional client-side reverse proxy; if Caddy stops, physical IP access is completely untouched.
+    - Caddy rules for network hardware enforce strict @internal CIDR matching (192.168.0.0/24, 10.10.0.0/24, 10.0.0.0/24, 127.0.0.1, 172.16.0.0/12), dropping all external internet requests with abort.
+    - DuckDNS DNS-01 challenge obtained valid Let's Encrypt certificates via API without opening WAN ports.
+- **Planned Actions:**
+  1. Add 
+outer.amirshomelab.duckdns.org (proxies to https://192.168.0.1 with 	ls_insecure_skip_verify and header_up Host 192.168.0.1), switch2.amirshomelab.duckdns.org (proxies to http://192.168.0.3:80), switch1.amirshomelab.duckdns.org (proxies to http://192.168.0.2:80), and homelab.amirshomelab.duckdns.org (proxies to homarr:7575) to /mnt/storage/services/obsidian-livesync/Caddyfile.
+  2. Validate configuration with caddy validate --adapter caddyfile inside livesync-caddy container.
+  3. Perform zero-downtime hot reload with caddy reload.
+  4. Map hostnames in Windows hosts file to Alarm Pi (192.168.0.103) for local DNS resolution.
+  5. Verify HTTPS endpoints using curl with TLS handshake verification.
+  6. Update Homarr Dashboard links and app configurations to reflect secure HTTPS endpoints.
+  7. Update docs/home-lab-network.md, memory/SESSION_LOG_v2.md, and finalize staging intent.
+- **Status:** Completed
+- **Verification:**
+  - Validated Caddyfile configuration inside container: caddy validate --adapter caddyfile passed cleanly with 0 syntax errors.
+  - Zero-downtime hot reload: caddy reload successfully applied configuration without stopping container or interrupting LiveSync / Vaultwarden.
+  - DNS-01 ACME Let's Encrypt certificates obtained for 
+outer.amirshomelab.duckdns.org, switch2.amirshomelab.duckdns.org, switch1.amirshomelab.duckdns.org, and homelab.amirshomelab.duckdns.org.
+  - Windows hosts file updated with all 4 endpoints mapping to 192.168.0.103.
+  - Connectivity verified:
+    - https://homelab.amirshomelab.duckdns.org -> HTTP 200 OK (Homarr Dashboard)
+    - https://router.amirshomelab.duckdns.org -> HTTP 200 OK (TP-Link ER605 Web GUI)
+    - https://switch2.amirshomelab.duckdns.org -> HTTP 200 OK (RealHD SW8-25G-MGV2 Web GUI)
+    - https://switch1.amirshomelab.duckdns.org -> Caddy certificate active; backend returns 502 Bad Gateway (i/o timeout) confirming switch 1 is physically offline.
+    - Direct physical IPs (https://192.168.0.1, http://192.168.0.3) remain 100% operational as unalterable fallbacks.
+  - Homarr SQLite database updated: app.href updated to HTTPS DuckDNS hostnames, while app.ping_url retained internal direct IP/container endpoints for reliable local health checks.
+  - Documentation updated in docs/home-lab-network.md (topology diagram, reverse proxy targets, credentials & access matrix).
+
+---
+
+## Completed Actions Archive
+
+- **Timestamp:** 2026-10-19 22:28 CDT (Completed 22:31 CDT)
+- **Target Component:** Homarr Dashboard Command Center Diagnostics, Ping Fixes & Row 1 Layout Polish
+- **Problem Statement & Root Causes Identified:**
+  1. **TP-Link ER605 Gateway & WireGuard Cards ("Failed" Ping but loads in browser):**
+     - Root cause: The ER605 embedded web server emits non-standard HTTP response headers (`Content-Length` alongside chunked/transfer encoding), which triggers Node.js strict HTTP parser exception `HPE_INVALID_CONTENT_LENGTH`. In browser engines this is tolerated, but Node.js's `fetch` in Homarr fails the health ping.
+     - Verification: Passing `NODE_OPTIONS="--insecure-http-parser"` to Node successfully parses `https://192.168.0.1` and returns `HTTP 200 OK`.
+  2. **TrueNAS Container Lab:**
+     - Root cause: Host `192.168.0.100` (Dell OptiPlex 755) is currently powered off (100% ICMP packet loss, `EHOSTUNREACH`). The failed card accurately reports that the physical server is offline.
+  3. **Caddy Reverse Proxy Purpose & Ping:**
+     - Purpose: Caddy is the homelab's automated HTTPS ingress reverse proxy running on the Alarm Pi (`192.168.0.103`). It handles automated DuckDNS TLS certificate renewal and routes public/internal domain requests (`amirshomelab.duckdns.org` -> Obsidian LiveSync CouchDB, `vault.amirshomelab.duckdns.org` -> Vaultwarden, `budget.amirshomelab.duckdns.org` -> Actual Budget).
+     - Ping issue: Ping was targeted at `http://192.168.0.103:80`, which issues a 308 redirect to HTTPS on the raw IP; Caddy only responds to configured DuckDNS hostnames, causing an internal TLS handshake alert.
+  4. **Docker Network Pings (Actual Budget & Vaultwarden):**
+     - `actual-budget` and `vaultwarden` containers do not publish ports `5006` or `80` to the host IP `192.168.0.103`. They live inside `livesync-net`. Homarr is joined to `livesync-net`, so pinging `http://actual-budget:5006` and `http://vaultwarden:80` returns clean `HTTP 200 OK`.
+  5. **Broken Widget Next to Terminal:**
+     - Root cause: Widget was configured as `dnsHoleSummary` linked to Pi-hole v6 (`192.168.0.104`). Pi-hole v6 uses a different API format and is not currently setup or authenticated for ad-block telemetry in Homarr.
+     - Solution: Removed failing widget and expanded the Interactive Terminal HUD to full 10-column widescreen width (`x=0, y=2, w=10, h=4`), eliminating all broken widget notices and providing a spacious jump-terminal.
+- **Status:** Completed
+- **Verification:**
+  - Added `NODE_OPTIONS=--insecure-http-parser` to `/mnt/storage/services/homarr/docker-compose.yml` and recreated `homarr` container. Verified active in container env.
+  - Tested HTTPS GET to `https://192.168.0.1` (TP-Link ER605) inside container: parsed cleanly with HTTP 200 OK, completely resolving the `HPE_INVALID_CONTENT_LENGTH` parser failure.
+  - Updated Homarr database (`configure_homarr_v4.js`):
+    - Removed failing `dnsHoleSummary` widget and unauthenticated Pi-hole integration.
+    - Expanded Terminal HUD iframe to full 10-column widescreen width (`x=0, y=2, w=10, h=4`), eliminating all overlaps and card clipping.
+    - Updated app ping URLs:
+      - ER605 Gateway & WireGuard: `https://192.168.0.1` (now HTTP 200 OK)
+      - Actual Budget: `http://actual-budget:5006` (verified HTTP 200 OK)
+      - Vaultwarden: `http://vaultwarden:80` (verified HTTP 200 OK)
+      - Caddy: `http://vaultwarden:80` (verified HTTP 200 OK backend)
+      - Switch #2: `http://192.168.0.3/` (verified HTTP 200 OK)
+    - TrueNAS (`https://192.168.0.100`) and Switch #1 (`http://192.168.0.2/`) accurately reflect offline status.
+  - Verified `http://192.168.0.103:7575/boards/homelab` returns `HTTP 200 OK`.
+  - Verified container logs: zero error events since restart.
+
+---
+
+## Completed Actions Archive
+
+- **Timestamp:** 2026-10-19 20:50 CDT (Completed 21:20 CDT)
+- **Target Component:** Homarr Dashboard Command Center & Terminal HUD Polish & Customization
+- **Problem Statement:**
+  - Initial Homarr deployment successful, but terminal widget was oversized (10x4) and overlapped top cards.
+  - Public view was locked in read-only mode, preventing intuitive drag-and-drop or item resizing without edit authorization.
+  - Background image needs crisp 4K fidelity.
+  - Some app icons 404'd or failed to render from CDN.
+  - Apps were in a single flat section rather than structured, distinct operational zones.
+  - Needs Calendar widget and integration of existing homelab API keys.
+- **Planned Action:**
+  1. Inspect permissions model (BoardGroupPermission) and enable editor/drag-and-drop capabilities.
+  2. Restructure board into distinct categorized operational zones:
+     - Header: Clock, Weather, Calendar
+     - Operations HUD: Terminal HUD & Live Pi-hole Telemetry
+     - Zone 1: Autonomous AI & Telemetry (TARS Node)
+     - Zone 2: Cloud Vault & Personal Knowledge
+     - Zone 3: Media Automation & Storage Pool (Alarm Node)
+     - Zone 4: Core 2.5GbE Switching Fabric & Network
+  3. Re-layout terminal widget to dedicated clean dimensions with zero card overlap.
+  4. Audit all 20 app icon URLs against CDN / local storage to guarantee 100% 200 OK rendering.
+  5. Upgrade wallpaper to crisp 4K UHD dark cyber background and apply card individual background gradients/watermarks.
+  6. Extract existing API keys/tokens (Radarr, Pi-hole) and configure Homarr integrations + Calendar widget.
+  7. Update session log and memory records.
+- **Status:** Completed
+- **Verification:**
+  - Full/modify board permissions granted to user Amir and Everyone/credentials-admin groups in BoardUserPermission and BoardGroupPermission.
+  - Non-overlapping 10-column layout deployed: Row 0 (Clock 3w, Weather 4w, Calendar 3w), Row 1 (Terminal HUD 6w x 4h + Pi-hole live telemetry 4w x 4h), Rows 2-5 (4 Zones, 20 apps, 5-per-row, 2w x 1h each).
+  - All 20 icon URLs audited; replaced 404s with verified 200 OK SVGs (motioneye.svg, google-earth.svg, 
+etworking-toolbox.svg, 
+outer.svg).
+  - 4K UHD wallpaper configured (https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=90&w=3840).
+  - Live Pi-hole integration on TARS Pi (http://192.168.0.104) seeded with AES-256-CBC encrypted credential into integrationSecret and connected to dnsHoleSummary.
+  - Verified HTTP/1.1 200 OK from http://192.168.0.103:7575/boards/homelab.
+---
+
+## Completed Actions Archive
+
 - **Timestamp:** 2026-10-06 21:15 CDT
 - **Target Component:** TARS Baseline Release Alignment & Production Runtime Verification
 - **Problem Statement:**
