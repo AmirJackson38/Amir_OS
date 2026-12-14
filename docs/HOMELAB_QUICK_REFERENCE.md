@@ -1,6 +1,6 @@
 # Homelab quick reference
 
-Navigation, not live health proof. Last verified during Homarr recovery on 2026-10-20. Recheck before changes; load detailed history only when needed.
+Navigation, not live health proof. Last verified during post-move recovery on 2026-11-14. Recheck before changes; load detailed history only when needed.
 
 ## Execution and access
 
@@ -31,7 +31,7 @@ Homarr database: `/mnt/storage/services/homarr/appdata/db/db.sqlite` on host, `/
 
 ## Evidence and deeper context
 
-- Latest targeted recovery: [Homarr recovery record](../memory/SESSION_2026-10-20_HOMARR_RECOVERY.md), including exact IDs, backup path, checks, and uncertainty.
+- Latest targeted recovery: [Homarr recovery record](../memory/sessions/SESSION_2026-10-20_HOMARR_RECOVERY.md), including exact IDs, backup path, checks, and uncertainty.
 - Wider topology: `docs/home-lab-network.md` (load only the relevant section; do not copy credentials into new notes).
-- Earlier intentions: `memory/STAGING_INTENT.md` is historical context, not permission to replay migrations.
+- Earlier intentions: `memory/archive/STAGING_INTENT.md` is historical context, not permission to replay migrations.
 - On the next meaningful change, update this reference only if routes/locations changed; append dated outcome evidence separately. Avoid duplicating full session history here.

@@ -4,6 +4,8 @@
 **Status:** Obsidian LiveSync HTTPS + Pi-hole DNS deployed; TARS Pi at 192.168.0.104; Alarm Pi at 192.168.0.103
 **Purpose:** Comprehensive, authoritative technical reference for Amir's Home Lab network architecture, subnets, device inventory, service catalog, VPN topology, and troubleshooting procedures.
 
+**Hardware inventory reviewed:** 2026-12-14; see §3a for field-level evidence and gaps. This review does not re-verify the older network/service status above.
+
 ---
 
 # 1. Network Topology & Subnet Architecture
@@ -119,16 +121,51 @@ Data accuracy standard enforced:
 
 # 3a. Hardware Specifications & Data Transfer Performance
 
+## Fleet Hardware Register (reviewed 2026-12-14)
+
+This is the canonical hardware reference. Record every identified device even when its specs are incomplete. Keep **live observations**, **user reports**, and **previous documentation** distinct; a device's presence does not verify every specification. IP addresses in §3 are historical locators, not permanent hardware identities.
+
+| Device / asset | Recorded hardware | Evidence and remaining gaps |
+| :--- | :--- | :--- |
+| Admin ThinkPad | Lenovo `20NF0012US`; Ryzen 5 3500U, 4 cores / 8 threads; 8 GiB installed, 5.89 GiB OS-visible; Vega 8; WDC SN520 256 GB | Live Windows CIM inspection 2026-12-14; details below. Earlier notes call it E15 Gen 1; marketing model name not independently checked in this inspection. |
+| **HP Spectre x360** | NVIDIA GeForce MX250; 4K touchscreen; 16 GB RAM; **approximately 500 GB SSD (tentative)** | Amir confirmed these specs on 2026-12-14, expressing uncertainty about storage capacity. Exact SKU, CPU, GPU VRAM and current OS still unknown; not measured on-device. **Separate from the HP Omarchy laptop.** |
+| **HP Omarchy laptop** | HP laptop; exact model, CPU, RAM, GPU and storage unknown | Amir reported replacing Kali with Omarchy on 2026-09-17 and confirmed on 2026-12-14 that this is a different laptop from the Spectre. Current OS user-reported as Omarchy; no live probe. |
+| TARS Pi | Raspberry Pi 4 Model B, 4 GB | Existing §3 entry records 3.7 GiB usable verified 2026-12-14; not re-probed during this inventory review. |
+| Alarm Media Pi | Raspberry Pi 4 Model B, 4 GB; attached 2 TB Lexar SSD | Previously documented in §3 and §4; current hardware not re-probed. Exact SSD SKU remains missing. |
+| TrueNAS / lab node | Dell OptiPlex 755; Core 2 Duo E6550; approximately 6 GB RAM; 80 GB boot + 320 GB data HDD | Previously documented CLI findings in §4; current configuration/role not re-verified. |
+| Apple iMac / Mac | Apple desktop identity recorded | Earlier network discovery only; exact model/year, CPU, RAM, GPU, storage and current OS unknown. |
+| Xfinity gateway | ISP gateway; Arris / Technicolor listed as alternatives | Exact model/SKU not established in the existing notes. |
+| Main router | TP-Link Omada ER605 v2 | Previously documented device/UI identification in §3. |
+| Switches ×2 | RealHD SW8-25G-MGV2, eight 2.5GbE ports each | Previously documented as two distinct devices in §3. |
+| External HDDs ×2 | Seagate BarraCuda 8 TB each | Previously documented below; exact SKUs and current attachment need confirmation. |
+| External enclosure | WavLink four-bay enclosure | Previously documented below; exact SKU and USB link rating unresolved. Legacy text mixes USB 3.2 Gen 1 with 10 Gbps; do not use that as a verified specification. |
+| Pi media / accessories | Two 128 GB Amazon Basics microSD cards, MiuZei cases/fans; Hosyond 5-inch and 3.5-inch displays | Previous kit/display list below; installed card per Pi, display counts and exact panel identifiers still need reconciliation. |
+| Mobile clients | Samsung S8 Termux node; iPhone WireGuard client | Previously documented in §4a and §2; exact SKUs, RAM, storage and current OS missing. These are distinct from the unidentified Samsung discovery in §3. |
+
+Unidentified Linux, Intel and Samsung network observations remain in §3. Do not count them as additional confirmed machines or map them to the Spectre without evidence.
+
+### HP history recovered on 2026-12-14
+
+- **2026-09-17:** Amir reported replacing Kali completely with Omarchy on an HP laptop. The repository retained only a short reference in `memory/STAGING_INTENT.md` under the September 17 fleet-alignment entry.
+- **2026-10-18:** Amir explicitly referred to his “ThinkPad or Spectre” in a local-model discussion. The assistant's answer used conditional 16/32 GB examples, not measured hardware; those examples are not inventory facts.
+- **2026-12-14 correction from Amir:** The HP Omarchy laptop and HP Spectre are **two different laptops**. Spectre is the x360 model with MX250, 4K touchscreen and 16 GB RAM; approximately 500 GB SSD is tentative. This user report supersedes the earlier possible identity link and missing RAM/GPU fields; exact SKU/CPU/VRAM/OS still require confirmation.
+- Searches of accessible repository/vault notes, local Git history, the foundation backup, and local Codex/Antigravity records did not recover a Spectre hardware report. This does not prove no report exists on another device or in another chat account.
+- Evidence locations and inspection details: [hardware inventory recovery record](../memory/SESSION_2026-12-14_HARDWARE_INVENTORY.md).
+- **Next capture on the HP Omarchy laptop:** `inxi -Fz` if available. Otherwise collect `cat /sys/class/dmi/id/product_name`, `lscpu`, `free -h`, `lsblk -d -o NAME,MODEL,SIZE,TRAN`, and `lspci | grep -Ei 'vga|3d|display'`. Record capture date and host identity; omit serial numbers and credentials from shared notes. Capture the Spectre separately using tools appropriate to its OS; do not apply Omarchy output to the Spectre.
+
+For every new or refreshed hardware entry, retain: exact model/SKU, CPU, installed and usable RAM, GPU and memory type, disk model/capacity, OS, role, source and verification date. Mark unavailable fields explicitly. Generic product-family specifications and old assistant guesses are not measurements.
+
 ## Workstation Hardware
 ### Admin Workstation (Amirwhitehat)
-- **Model:** Lenovo ThinkPad E15 Gen 1 (BIOS: R11ET45W)
-- **CPU:** AMD Ryzen 5 3500U (2.10 GHz, Vega Mobile Gfx)
-- **RAM:** 8.00 GB (5.89 GB usable)
-- **Graphics:** AMD Radeon Vega 8 Graphics (2 GB)
-- **Storage:** 238 GB total (154 GB used)
-- **OS:** Windows 10/11 64-bit
+- **Identity:** Lenovo `20NF0012US` (live CIM, 2026-12-14). Previously documented as ThinkPad E15 Gen 1 with BIOS R11ET45W; marketing name and BIOS not re-verified here.
+- **CPU:** AMD Ryzen 5 3500U with Radeon Vega Mobile Gfx; 4 cores / 8 logical processors (live CIM).
+- **RAM:** 8 GiB installed (`Win32_PhysicalMemory.Capacity = 8589934592`), reported speed 2400; 5.89 GiB OS-visible (`Win32_ComputerSystem.TotalPhysicalMemory = 6322528256`).
+- **Graphics:** AMD Radeon Vega 8 integrated graphics (live CIM name). Earlier “2 GB” notation must not be treated as separate dedicated GPU VRAM.
+- **Storage:** WDC PC SN520 SDAPMUW-256G-1001, `256052966400` bytes (approximately 256 GB / 238.5 GiB; live CIM). Free space is transient and not a hardware specification.
+- **OS:** Windows 11 Pro, version `10.0.26300`, build `26300` (live CIM, 2026-12-14).
+- **Evidence:** `Get-CimInstance` against `Win32_ComputerSystem`, `Win32_Processor`, `Win32_PhysicalMemory`, `Win32_VideoController`, `Win32_DiskDrive`, and `Win32_OperatingSystem`; see the dated recovery record linked above.
 
-**USB Port Specifications:**
+**Previously documented USB port specifications (not re-verified; use exact model documentation before relying on them):**
 | Port | Location | Spec | Speed | Use Case |
 | :--- | :--- | :--- | :--- | :--- |
 | Left USB-A #1 | Left side | USB 3.0 + SuperSpeed | 5 Gbps (~500 MB/s practical) | **Recommended for external drives** |
