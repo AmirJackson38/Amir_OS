@@ -24,7 +24,7 @@ references:
 3. `MEMORY_PROTOCOL.md` — single-owner truth model (Git for source, `PROJECT_STATE.json` for declared gates, live checks for Pi runtime, Obsidian for personal learning)
 4. `HEAD.md` + `projects/tars-face/AGENTS.md` — TARS navigation, runtime mode, and architectural invariants (verify `tars.local` separately before runtime claims)
 
-Legacy files (`AGENT_RULES.md`, `BOOT_PRECEDENCE.md`, `Boot.md`, `.agents/AGENTS_GLOBAL.md`, `memory/*_v2.md`) are thin pointers or historical context only—never treat them as current authority or reload old persona/budget directives.
+Legacy files (`docs/archive/AGENT_RULES.md`, `docs/archive/BOOT_PRECEDENCE.md`, `docs/archive/Boot.md`, `.agents/AGENTS_GLOBAL.md`, `memory/archive/*_v2.md`) are thin pointers or historical context only—never treat them as current authority or reload old persona/budget directives.
 
 ## Repository Layout
 
@@ -37,8 +37,8 @@ Amir_OS/
 ├── PROJECT_STATE.json         # Declared TARS checkpoint & acceptance gates
 ├── RELEASE_STATE.md           # Candidate vs deployed release split
 ├── identity/                  # COLLABORATION.md (stable contract), PROFILE, COACH_MODE
-├── docs/                      # Homelab network & quick reference, interruption recovery
-├── memory/                    # Dated SESSION_*.md records & historical *_v2.md context
+├── docs/                      # Homelab network & quick reference, interruption recovery, archive/
+├── memory/                    # Dated sessions/ & historical archive/ context
 ├── projects/
 │   ├── tars-face/             # TARS 3D frontend + Node runtime server
 │   └── my-agent/              # Terminal AI client for OmniRoute

@@ -1,0 +1,16 @@
+# Normalize line endings across Windows, WSL, and Raspberry Pi hosts
+* text=auto eol=lf
+
+# Windows batch/PowerShell scripts stay CRLF for cmd/PowerShell compatibility
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.mp4 binary
+*.sqlite binary

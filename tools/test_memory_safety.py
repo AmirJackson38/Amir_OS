@@ -41,12 +41,18 @@ class MemorySafetyTests(unittest.TestCase):
         self.assertEqual(session_titles('## Session 2026-07-27\n## Session 2026-09-30'), expected)
 
     def test_packet_includes_dated_session_files_newest_first(self):
-        dated = self.root / 'memory/SESSION_2026-12-14_AUDIT.md'
+        sessions_dir = self.root / 'memory/sessions'
+        sessions_dir.mkdir(exist_ok=True)
+        dated = sessions_dir / 'SESSION_2026-12-14_AUDIT.md'
         dated.write_text('# Audit\n', encoding='utf-8')
+        legacy_dated = self.root / 'memory/SESSION_2026-11-01_LEGACY.md'
+        legacy_dated.write_text('# Legacy\n', encoding='utf-8')
         packet = build_packet(self.root, 2500)
         self.assertIn('2026-12-14_AUDIT', packet)
+        self.assertIn('2026-11-01_LEGACY', packet)
         self.assertIn('2026-09-30', packet)
-        self.assertLess(packet.index('2026-12-14_AUDIT'), packet.index('2026-09-30'))
+        self.assertLess(packet.index('2026-12-14_AUDIT'), packet.index('2026-11-01_LEGACY'))
+        self.assertLess(packet.index('2026-11-01_LEGACY'), packet.index('2026-09-30'))
 
     def test_packet_is_bounded_and_does_not_change_sources(self):
         packet = build_packet(self.root, 1500)

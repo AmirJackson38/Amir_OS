@@ -54,20 +54,39 @@ def _check_config():
         return {"status": "fail", "message": f"config.json parse error: {e}"}
 
 
-@check("memory_freshness", "Check if memory files have been updated recently")
+@check("continuity_state", "Check continuity anchors (HEAD.md, PROJECT_STATE.json, memory/)")
 def _check_memory():
-    memory_dir = SANDBOX_ROOT / "memory"
-    if not memory_dir.exists():
-        return {"status": "warn", "message": "memory/ directory not found"}
-    stale = []
-    now = datetime.now(timezone.utc).timestamp()
-    for f in sorted(memory_dir.glob("*.md")):
-        age_days = (now - f.stat().st_mtime) / 86400
-        if age_days > 14:
-            stale.append(f"{f.name} ({int(age_days)}d old)")
-    if stale:
-        return {"status": "warn", "message": f"{len(stale)} stale memory files", "detail": "; ".join(stale)}
-    return {"status": "pass", "message": "All memory files recent"}
+    required = [
+        SANDBOX_ROOT / "START_HERE.md",
+        SANDBOX_ROOT / "HEAD.md",
+        SANDBOX_ROOT / "PROJECT_STATE.json",
+        SANDBOX_ROOT / "memory",
+    ]
+    missing = [str(p.relative_to(SANDBOX_ROOT)) for p in required if not p.exists()]
+    if missing:
+        return {"status": "warn", "message": f"Missing continuity anchor(s): {', '.join(missing)}"}
+
+    try:
+        state = json.loads((SANDBOX_ROOT / "PROJECT_STATE.json").read_text(encoding="utf-8-sig"))
+        phase = state.get("tars", {}).get("current_phase", "")
+        head_text = (SANDBOX_ROOT / "HEAD.md").read_text(encoding="utf-8-sig")
+    except (OSError, ValueError) as e:
+        return {"status": "fail", "message": f"Continuity state read error: {e}"}
+
+    if phase and phase not in head_text:
+        return {
+            "status": "warn",
+            "message": f"HEAD.md disagrees with PROJECT_STATE.json declared phase ({phase})",
+        }
+
+    sessions_dir = SANDBOX_ROOT / "memory" / "sessions"
+    session_files = list(sessions_dir.glob("SESSION_*.md")) if sessions_dir.is_dir() else []
+    if not session_files:
+        session_files = list((SANDBOX_ROOT / "memory").glob("SESSION_*.md"))
+    return {
+        "status": "pass",
+        "message": f"HEAD.md agrees with PROJECT_STATE.json ({phase or 'unknown'}); {len(session_files)} dated session record(s) preserved",
+    }
 
 
 @check("git_health", "Check git status of the Amir_OS repo")

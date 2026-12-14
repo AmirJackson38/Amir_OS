@@ -10,21 +10,21 @@
   "configs": [
     {
       "id": "agent-rules",
-      "path": "AGENT_RULES.md",
+      "path": "docs/archive/AGENT_RULES.md",
       "version": "1.0.0",
       "type": "config",
       "priority": "legacy_pointer"
     },
     {
       "id": "boot-precedence",
-      "path": "BOOT_PRECEDENCE.md",
+      "path": "docs/archive/BOOT_PRECEDENCE.md",
       "version": "1.0.0",
       "type": "config",
       "priority": "legacy_pointer"
     },
     {
       "id": "boot",
-      "path": "Boot.md",
+      "path": "docs/archive/Boot.md",
       "version": "1.0.0",
       "type": "config",
       "priority": "legacy_pointer"
@@ -207,7 +207,7 @@
   "memory": [
     {
       "id": "current-state",
-      "path": "memory/CURRENT_STATE_v2.md",
+      "path": "memory/archive/CURRENT_STATE_v2.md",
       "role": "historical_reference"
     },
     {
@@ -217,32 +217,32 @@
     },
     {
       "id": "decisions",
-      "path": "memory/DECISIONS_v2.md",
+      "path": "memory/archive/DECISIONS_v2.md",
       "role": "historical_reference"
     },
     {
       "id": "lessons",
-      "path": "memory/LESSONS_v2.md",
+      "path": "memory/archive/LESSONS_v2.md",
       "role": "historical_reference"
     },
     {
       "id": "session-log",
-      "path": "memory/SESSION_LOG_v2.md",
+      "path": "memory/archive/SESSION_LOG_v2.md",
       "role": "historical_reference"
     },
     {
       "id": "staging-intent",
-      "path": "memory/STAGING_INTENT.md",
+      "path": "memory/archive/STAGING_INTENT.md",
       "role": "historical_reference"
     },
     {
       "id": "project-registry",
-      "path": "memory/PROJECT_REGISTRY.md",
+      "path": "memory/archive/PROJECT_REGISTRY.md",
       "role": "historical_reference"
     },
     {
       "id": "bootstrap",
-      "path": "memory/BOOTSTRAP_v2.md",
+      "path": "memory/archive/BOOTSTRAP_v2.md",
       "role": "historical_reference"
     }
   ]

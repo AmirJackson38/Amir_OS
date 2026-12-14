@@ -50,10 +50,14 @@ def audit_memory_files(root):
     all_passed = True
     
     for filename, budget in BUDGETS.items():
-        # Check v2 location first, fallback to memory dir
-        path = os.path.join(root, "memory", filename)
-        if not os.path.exists(path) and "ACTIVE_PROJECT" in filename:
-            path = os.path.join(root, "projects", filename)
+        # Check archive, legacy memory dir, and projects/ for ACTIVE_PROJECT_v2.md
+        candidates = [
+            os.path.join(root, "memory", "archive", filename),
+            os.path.join(root, "memory", filename),
+        ]
+        if "ACTIVE_PROJECT" in filename:
+            candidates.insert(0, os.path.join(root, "projects", filename))
+        path = next((p for p in candidates if os.path.exists(p)), candidates[0])
             
         if not os.path.exists(path):
             results.append((filename, 0, budget, f"{RED}MISSING{RESET}"))

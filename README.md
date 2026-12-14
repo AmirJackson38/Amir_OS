@@ -34,12 +34,12 @@ No client reads this contract without one of those hookups. A client's own perso
 | `START_HERE.md`, `AGENT_ENTRYPOINTS.md`, `AGENTS.md` | entrypoints and repository rules |
 | `identity/`, `MEMORY_PROTOCOL.md` | collaboration preferences and memory ownership |
 | `HEAD.md`, `RELEASE_STATE.md`, `PROJECT_STATE.json`, `ROADMAP_RECONCILIATION.md`, `KNOWN_ISSUES.md` | TARS state, release, and open verification |
-| `docs/` | homelab, runtime-check, handoff, and reference documents |
+| `docs/` | homelab, runtime-check, handoff, archived pointers (`docs/archive/`), and reference documents |
 | `projects/tars-face/` | TARS project source and documentation |
-| `memory/` | dated session records and historical reference; see `memory/README.md` |
+| `memory/` | dated session records (`sessions/`), historical archive (`archive/`), and `FOUNDATION_HANDOFF.md`; see `memory/README.md` |
 | `tools/` | bootstrap, journal, tests, and maintenance tools; see `tools/README.md` |
 | `skills/`, `workflows/`, `manifest.json` | optional portable documents and a non-authoritative component index |
-| `goals/`, `learning/` | superseded by the Obsidian vault; historical context |
+| `goals/`, `ideas/`, `learning/` | pointers to Obsidian vault; personal tracking lives there |
 
 ## Checks
 

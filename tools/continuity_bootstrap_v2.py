@@ -20,16 +20,17 @@ def session_titles(text):
 
 
 def recent_session_entries(root):
-    """Collect newest session headings and dated memory/SESSION_*.md filenames."""
+    """Collect newest session headings and dated memory/sessions/SESSION_*.md filenames."""
     mem_dir = Path(root) / "memory"
     entries = set()
-    log = mem_dir / "SESSION_LOG_v2.md"
-    if log.exists():
-        for title in session_titles(log.read_text(encoding="utf-8-sig")):
-            entries.add(title.strip())
-    if mem_dir.is_dir():
-        for path in mem_dir.glob("SESSION_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.md"):
-            entries.add(path.stem.removeprefix("SESSION_"))
+    for log in (mem_dir / "archive" / "SESSION_LOG_v2.md", mem_dir / "SESSION_LOG_v2.md"):
+        if log.exists():
+            for title in session_titles(log.read_text(encoding="utf-8-sig")):
+                entries.add(title.strip())
+    for session_dir in (mem_dir / "sessions", mem_dir):
+        if session_dir.is_dir():
+            for path in session_dir.glob("SESSION_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.md"):
+                entries.add(path.stem.removeprefix("SESSION_"))
     return sorted(entries, reverse=True)
 
 
@@ -58,8 +59,9 @@ def build_packet(root=ROOT, budget=DEFAULT_BUDGET):
         "- HEAD.md: TARS navigation and boundaries\n"
         "- PROJECT_STATE.json: declared workstream and acceptance gates\n"
         "- memory/FOUNDATION_HANDOFF.md: foundation repair status\n"
-        "- memory/SESSION_LOG_v2.md: historical evidence\n"
-        "- memory/STAGING_INTENT.md: historical plans; verify before resuming\n"
+        "- memory/sessions/: dated session records\n"
+        "- memory/archive/SESSION_LOG_v2.md: historical evidence\n"
+        "- memory/archive/STAGING_INTENT.md: historical plans; verify before resuming\n"
         "- MEMORY_PROTOCOL.md: ownership and retention\n"
         "- Obsidian Home.md / Learning Queue.md: personal learning workspace\n"
     )

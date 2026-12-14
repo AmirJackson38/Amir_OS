@@ -101,11 +101,10 @@ def _summarize_file(rel_path, max_lines=4):
 
 
 BOOT_SUMMARIES = OrderedDict([
-    ("PROFILE.md", ("identity/PROFILE.md", "Amir's learning preferences and communication style")),
-    ("COACH_MODE.md", ("identity/COACH_MODE.md", "Coaching principles, memory tiers, decision framework")),
-    ("AGENT_RULES.md", ("AGENT_RULES.md", "10 operating rules for AI agents in Amir OS")),
-    ("GOALS.md", ("goals/GOALS.md", "Career goals (TSE/CSE), learning priorities, project philosophy")),
-    ("CURRENT_STATE.md", ("memory/CURRENT_STATE.md", "Current milestone v0.7.0, active projects, learning progress")),
+    ("COLLABORATION.md", ("identity/COLLABORATION.md", "Amir's stable collaboration preferences and learning contract")),
+    ("AGENTS.md", ("AGENTS.md", "Repository rules and verification requirements")),
+    ("GOALS.md", ("goals/GOALS.md", "Pointer to personal goals and priorities in Obsidian Vault")),
+    ("HEAD.md", ("HEAD.md", "Declared TARS operational navigation and project boundaries")),
 ])
 
 

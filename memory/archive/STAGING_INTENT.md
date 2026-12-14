@@ -25,8 +25,7 @@
     - Caddy rules for network hardware enforce strict @internal CIDR matching (192.168.0.0/24, 10.10.0.0/24, 10.0.0.0/24, 127.0.0.1, 172.16.0.0/12), dropping all external internet requests with abort.
     - DuckDNS DNS-01 challenge obtained valid Let's Encrypt certificates via API without opening WAN ports.
 - **Planned Actions:**
-  1. Add 
-outer.amirshomelab.duckdns.org (proxies to https://192.168.0.1 with 	ls_insecure_skip_verify and header_up Host 192.168.0.1), switch2.amirshomelab.duckdns.org (proxies to http://192.168.0.3:80), switch1.amirshomelab.duckdns.org (proxies to http://192.168.0.2:80), and homelab.amirshomelab.duckdns.org (proxies to homarr:7575) to /mnt/storage/services/obsidian-livesync/Caddyfile.
+  1. Add router.amirshomelab.duckdns.org (proxies to https://192.168.0.1 with tls_insecure_skip_verify and header_up Host 192.168.0.1), switch2.amirshomelab.duckdns.org (proxies to http://192.168.0.3:80), switch1.amirshomelab.duckdns.org (proxies to http://192.168.0.2:80), and homelab.amirshomelab.duckdns.org (proxies to homarr:7575) to /mnt/storage/services/obsidian-livesync/Caddyfile.
   2. Validate configuration with caddy validate --adapter caddyfile inside livesync-caddy container.
   3. Perform zero-downtime hot reload with caddy reload.
   4. Map hostnames in Windows hosts file to Alarm Pi (192.168.0.103) for local DNS resolution.
@@ -37,8 +36,7 @@ outer.amirshomelab.duckdns.org (proxies to https://192.168.0.1 with 	ls_insecure
 - **Verification:**
   - Validated Caddyfile configuration inside container: caddy validate --adapter caddyfile passed cleanly with 0 syntax errors.
   - Zero-downtime hot reload: caddy reload successfully applied configuration without stopping container or interrupting LiveSync / Vaultwarden.
-  - DNS-01 ACME Let's Encrypt certificates obtained for 
-outer.amirshomelab.duckdns.org, switch2.amirshomelab.duckdns.org, switch1.amirshomelab.duckdns.org, and homelab.amirshomelab.duckdns.org.
+  - DNS-01 ACME Let's Encrypt certificates obtained for router.amirshomelab.duckdns.org, switch2.amirshomelab.duckdns.org, switch1.amirshomelab.duckdns.org, and homelab.amirshomelab.duckdns.org.
   - Windows hosts file updated with all 4 endpoints mapping to 192.168.0.103.
   - Connectivity verified:
     - https://homelab.amirshomelab.duckdns.org -> HTTP 200 OK (Homarr Dashboard)
@@ -117,9 +115,7 @@ outer.amirshomelab.duckdns.org, switch2.amirshomelab.duckdns.org, switch1.amirsh
 - **Verification:**
   - Full/modify board permissions granted to user Amir and Everyone/credentials-admin groups in BoardUserPermission and BoardGroupPermission.
   - Non-overlapping 10-column layout deployed: Row 0 (Clock 3w, Weather 4w, Calendar 3w), Row 1 (Terminal HUD 6w x 4h + Pi-hole live telemetry 4w x 4h), Rows 2-5 (4 Zones, 20 apps, 5-per-row, 2w x 1h each).
-  - All 20 icon URLs audited; replaced 404s with verified 200 OK SVGs (motioneye.svg, google-earth.svg, 
-etworking-toolbox.svg, 
-outer.svg).
+  - All 20 icon URLs audited; replaced 404s with verified 200 OK SVGs (motioneye.svg, google-earth.svg, networking-toolbox.svg, router.svg).
   - 4K UHD wallpaper configured (https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=90&w=3840).
   - Live Pi-hole integration on TARS Pi (http://192.168.0.104) seeded with AES-256-CBC encrypted credential into integrationSecret and connected to dnsHoleSummary.
   - Verified HTTP/1.1 200 OK from http://192.168.0.103:7575/boards/homelab.

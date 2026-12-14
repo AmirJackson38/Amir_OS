@@ -24,7 +24,7 @@
 
 Queue updates use atomic replacement and an exclusive writer lock. If a client crashes and leaves REVIEW_QUEUE.md.lock, inspect the recorded process and confirm no writer is active before removing that exact lock. Never automatically discard a lock or overwrite concurrent evidence. Token-pattern redaction is a convenience, not a complete secret scanner; do not supply secrets as learning or memory text.
 
-Historical `memory/ACTIVE_PROJECT_v2.md` and `projects/ACTIVE_PROJECT_v2.md` are retained as historical records. New tools must not write either as current project state.
+Historical `projects/ACTIVE_PROJECT_v2.md` and `memory/archive/*_v2.md` are retained as historical records (the duplicate `memory/ACTIVE_PROJECT_v2.md` copy was removed). New tools must not write them as current project state.
 
 ## Handoff format
 
