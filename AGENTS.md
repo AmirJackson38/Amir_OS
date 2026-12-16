@@ -1,16 +1,15 @@
 # Amir OS agent contract
 
-Read `START_HERE.md` and `identity/COLLABORATION.md` first. Load context for the current task only. Personal learning does not require loading the TARS repository history.
+Follow `START_HERE.md` once for shared defaults and routing.
 
 ## Repository work
 
-Before source/state claims, run `node tools/agent_bootstrap.mjs` and inspect relevant changes. Read `MEMORY_PROTOCOL.md` when changing continuity tools or records.
+Use the startup bootstrap and inspect relevant changes before source/state claims. Read `MEMORY_PROTOCOL.md` when changing continuity tools or records.
 
 For TARS, read `HEAD.md`, `projects/tars-face/AGENTS.md`, and the relevant architecture/current-state documents. Verify the Pi separately before runtime claims.
 
 ## Authority
 
-- The user's current task governs scope; old handoffs do not authorize replaying actions.
 - `PROJECT_STATE.json` records the declared software checkpoint and separate acceptance gates.
 - `HEAD.md` is navigation and interpretation, not live deployment proof.
 - Git verifies committed source and immutable release tags; production checks verify deployed runtime.
@@ -29,13 +28,11 @@ Before committing: `node tools/check_staged_files.mjs` and `git diff --cached --
 ## Operational checks
 
 - Confirm the execution host and shell before commands. On this Windows client use PowerShell syntax; Linux commands and `/mnt/...` paths belong inside SSH to the relevant host.
-- After a failed command, use its actual error to revise the approach. Do not repeat the same failing syntax, retry a known-missing executable, or claim access is unavailable without testing it.
 - Identify the exact affected record/service before mutation; never pick the first database row or guess an ID. Back up persistent configuration before direct edits; use a transaction for related database changes.
-- Verify the reported symptom at the relevant layer: a running container or HTTP 200 page does not prove a widget's authenticated data request works. Report what passed and what remains unobserved.
-- A failed write is not a completed change. Summarize observed results rather than intended actions, and keep credentials out of responses and continuity notes.
+- Verify at the affected layer (e.g. the authenticated widget request). Keep credentials out of responses and continuity notes.
 
 ## Continuity
 
-For multi-step mutation work, use `node tools/task_checkpoint.mjs`: `begin`, then `prepare` before each consequential action and `resolve` after inspecting its outcome. Include memory-record writes. Read `docs/INTERRUPTION_RECOVERY.md` for arguments. After a rate limit/model switch, run bootstrap and inspect uncertain steps before retrying. Do not mark an action verified merely because its command was issued. Use the current revision; checkpoints do not authorize resuming stale user requests.
+For multi-step mutations follow `docs/INTERRUPTION_RECOVERY.md`: `node tools/task_checkpoint.mjs` with current revision, `begin`, `prepare` before each consequential action (including memory writes), `resolve` after inspection, then `close`. On interruption, bootstrap and verify uncertain steps before retrying.
 
 Record task, outcome, evidence, uncertainty, and next action. Preserve raw history. Generate a bounded briefing with `python tools/continuity_bootstrap_v2.py`; add `--write` only to save the derived view. Never truncate source records to meet context budgets.

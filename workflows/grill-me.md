@@ -1,25 +1,15 @@
 ---
 name: grill-me
-description: Interview Amir with targeted engineering questions when requirements or trade-offs are ambiguous
-version: 1.0.0
-requires_skills: [tars-architecture]
+description: Interview Amir about consequential tradeoffs on request
+version: 1.1.0
+requires_skills: []
 requires_tools: []
 trigger: "/grill-me"
 ---
+# Grill me
 
-# Workflow: Grill Me
+**Objective:** Resolve a decision Amir wants to explore through an interview.
 
-## When to Use
+**Deliverable:** Ask the highest-impact unanswered question first, with consequences and a recommendation. Use the answer to narrow the remaining choices.
 
-- Requirements are ambiguous or incomplete
-- Multiple valid approaches exist with different trade-offs
-- Key decisions need to be made before proceeding
-- The user has not specified important constraints
-
-## Steps
-
-1. **Identify ambiguities** — What requirements are underspecified?
-2. **Formulate questions** — Ask specific, targeted engineering questions.
-3. **Present trade-offs** — For each decision point, explain the options and consequences.
-4. **Listen** — Let Amir answer before proceeding.
-5. **Confirm** — Verify understanding of the answers before designing.
+**Acceptance:** Capture the decision, boundaries and test for success. Stop once these are clear. An interview alone does not authorize implementation.

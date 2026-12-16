@@ -69,67 +69,50 @@
     {
       "id": "plan",
       "path": "workflows/plan.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-architecture",
-        "tars-memory"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "build",
       "path": "workflows/build.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-architecture",
-        "tars-memory"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "debug",
       "path": "workflows/debug.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-architecture"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "verify",
       "path": "workflows/verify.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-memory",
-        "tars-architecture"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "research",
       "path": "workflows/research.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "requires_skills": []
     },
     {
       "id": "grill-me",
       "path": "workflows/grill-me.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-architecture"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "learn",
       "path": "workflows/learn.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-memory"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     },
     {
       "id": "deploy",
       "path": "workflows/deploy.md",
-      "version": "1.0.0",
-      "requires_skills": [
-        "tars-architecture"
-      ]
+      "version": "1.1.0",
+      "requires_skills": []
     }
   ],
   "tools": [

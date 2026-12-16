@@ -1,19 +1,15 @@
 ---
 name: learn
 description: Record an evidence-backed learning attempt or technical lesson
-version: 1.0.0
-requires_skills: [tars-memory]
+version: 1.1.0
+requires_skills: []
 requires_tools: []
 trigger: "/learn"
 ---
-
 # Learn
 
-1. State the question or problem and Amir's initial prediction.
-2. Record what Amir attempted, what assistance was used, and what was observed.
-3. Explain the result in Amir's own words; link commands, output, or the relevant artifact.
-4. Put personal skill evidence in the Obsidian lab/learning record. Put project decisions in the project repository with their rationale.
-5. Mark understanding as unassessed, practiced with help, demonstrated independently, or retained on revisit.
-6. Choose one revisit prompt and date. Update the learning queue.
+**Objective:** Make the next independent attempt easier.
 
-Source records are durable. Do not compact or truncate them. Automated candidates belong in memory/REVIEW_QUEUE.md until reviewed; see MEMORY_PROTOCOL.md.
+**Deliverable:** For a requested learning record, use Obsidian's note conventions. Link evidence, assistance and observations. Preserve Amir's actual prediction and explanation if given. Keep project decisions in the repo.
+
+**Acceptance:** Distinguish unassessed, assisted, independent and retained performance. Include a dated revisit exercise in the learning queue. Never invent first-person evidence.

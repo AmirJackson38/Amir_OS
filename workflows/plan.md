@@ -1,26 +1,15 @@
 ---
 name: plan
-description: Generate explicit architectural design and edge-case assessment before complex code changes
-version: 1.0.0
-requires_skills: [tars-architecture, tars-memory]
+description: Define an actionable path and observable finish line
+version: 1.1.0
+requires_skills: []
 requires_tools: []
 trigger: "/plan"
 ---
+# Plan
 
-# Workflow: Plan
+**Objective:** Choose a feasible route from current state to the requested outcome.
 
-## When to Use
+**Deliverable:** Recommend an approach with deliverables, dependencies, hard limits and a check for each outcome. Compare alternatives only where the tradeoff affects the decision.
 
-- Before making complex code changes
-- When the approach is unclear
-- When multiple solutions exist
-- Before modifying core architecture
-
-## Steps
-
-1. **Understand requirements** — Read the request carefully. Ask clarifying questions if ambiguous.
-2. **Assess current state** — Read relevant source files, understand existing architecture.
-3. **Identify constraints** — Edge cases, security considerations, performance implications.
-4. **Design solution** — Architecture sketch, component interactions, data flow.
-5. **Present options** — If multiple valid approaches exist, present trade-offs.
-6. **Confirm** — Wait for user approval before implementing.
+**Acceptance:** Another person could execute and verify the plan. In plan-only mode, stop here. When implementation is already authorized, continue within its boundaries.

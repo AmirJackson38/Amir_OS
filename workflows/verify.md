@@ -1,19 +1,14 @@
 ---
 name: verify
-description: Check changed behavior and report precise evidence
-version: 1.0.0
-requires_skills: [tars-memory, tars-architecture]
-requires_tools: [health_check]
+description: Check the requested result and report evidence and gaps
+version: 1.1.0
+requires_skills: []
+requires_tools: []
 ---
-
 # Verify
 
-1. Inspect the diff and preserve unrelated user changes.
-2. Run checks appropriate to changed behavior; include regression cases for memory-loss repairs.
-3. Run tools/health_check.py for repository diagnostics when relevant. It is not a runtime health check.
-4. For memory tooling, verify original records remain unchanged and generated views meet their budget.
-5. Verify links and state declarations when changing documentation.
-6. Before committing, run tools/check_staged_files.mjs and git diff --cached --check.
-7. State what passed, what was not checked, and the next action.
+**Objective:** Establish which acceptance criteria the actual deliverable meets.
 
-Production, physical hardware, and learning mastery require their own evidence.
+**Deliverable:** Match each material claim to direct evidence. For code, inspect the diff and run relevant tests; for docs, validate references; for memory tools, check source preservation and view budgets. For batches, reconcile expected IDs with readbacks. For media, inspect the final file and check original state was restored.
+
+**Acceptance:** Distinguish pass, fail and untested. Samples support only sampled claims. In an implementation task, correct failures and recheck. In a review-only task, report findings without edits.

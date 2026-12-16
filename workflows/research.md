@@ -1,24 +1,14 @@
 ---
 name: research
-description: Gather information, explore codebases, study documentation
-version: 1.0.0
+description: Answer a scoped question with traceable sources
+version: 1.1.0
 requires_skills: []
-requires_tools: [Read, Grep, Glob, Bash]
+requires_tools: []
 ---
+# Research
 
-# Workflow: Research
+**Objective:** Resolve the question or decision with the most relevant evidence.
 
-## When to Use
+**Deliverable:** Answer with primary sources or exact local references, separating documented facts, inference and recommendations.
 
-- Exploring an unfamiliar codebase
-- Investigating a technology or library
-- Gathering requirements
-- Understanding existing architecture
-
-## Steps
-
-1. **Define scope** — What specific questions need answers?
-2. **Identify sources** — Code, documentation, configuration files.
-3. **Read strategically** — Start with READMEs, architecture docs, then drill into code.
-4. **Synthesize** — Summarize findings, highlight key patterns and decisions.
-5. **Present** — Share findings with recommendations.
+**Acceptance:** Check that each important claim applies to the specific case, version or recording. Flag conflicts and missing evidence. A suggested setting is not a documented session value.
