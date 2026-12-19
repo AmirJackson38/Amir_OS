@@ -27,6 +27,12 @@ Establish usable SSH access to Amir's iMac within safe limits, make it reboot-pe
 - Prior read-only work in this assessment verified archive CRC, ReaPeaks, selected Untitled media, backup refs, Trash and Time Machine observations; none of those checks modified source files.
 - Dated public summary: [docs/IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md](../../docs/IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md). Network inventory updated at [docs/home-lab-network.md](../../docs/home-lab-network.md).
 
+## Publication
+
+- **Amir_OS audit commit:** `83bf759e89b4e65141a5f0ce492edc174e71f9b6` (`docs(homelab): record iMac SSH access and REAPER media audit`) contains only the new audit document, iMac-only hunks of `docs/home-lab-network.md`, and this dated session record. `git push origin master` updated `bc27ea1..83bf759`. `check_staged_files.mjs`, `git diff --cached --check` and credential-pattern checks passed; the unrelated Spectre hunk remained unstaged.
+- **Vault review and commit:** `7740c4278c00479d184bafb27c458eb94df80d8c` (`docs(vault): add studio template guides and update agent governance`) publishes four reviewed study notes and the pending agent-governance revision. The AJ GOLD Studio note lacked the vault-required activity reminder; added the standard `[!reminder]` callout and verified frontmatter, `study_minutes: 0` and callout across all four notes. Credential-pattern checks found nothing; `git push origin master` updated `b187b1b..7740c42` and the vault then tracked clean against `origin/master`.
+- **Preserved unrelated work:** `AGENT_ENTRYPOINTS.md`, `START_HERE.md`, the remaining HP Spectre hunk in `docs/home-lab-network.md`, and other untracked iMac OS session records were not staged or included in the iMac audit commit. No remote iMac configuration or source media was changed during publication.
+
 ## Uncertainty
 
 - Presence and counts reflect reachable filesystem state at scan time. Audio content, project playback, plugin chains, archive contents and actual backup restores were not tested.
