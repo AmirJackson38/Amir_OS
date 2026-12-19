@@ -10,6 +10,12 @@ Navigation, not live health proof. Last verified during post-move recovery on 20
 - Read container state: `ssh alarm@192.168.0.103 'docker ps --format "{{.Names}} {{.Status}}"'`.
 - Docker access worked; passwordless `sudo -n` did not. A root-owned database is not evidence that SSH is unavailable. Homarr's container has Node and SQLite support; inspect before choosing an edit method.
 
+## Studio machines (verified 2026-12-19)
+
+- Apple iMac (macOS 10.15.7 Catalina): `ssh imac` -> user `owner`, key auth. REAPER `7.17`; template `ProjectTemplates/Amir Jackson - Hip-Hop Pro Studio.rpp`; MCP bridge `/Users/owner/tools/reaper-daemon` (`reaper_mcp.py`, loaded by `Scripts/__startup.lua`, system Python 3.8.2). Nothing is running unless REAPER is open.
+- HP Spectre x360 (Windows 11): `ssh spectre` -> user `AMIRJ`, key auth. REAPER studio host and Premiere MCP bridge; see `docs/SPECTRE_REAPER_REFERENCE.md`.
+- Credentials for both stay in Vaultwarden. Never copy passwords or keys into this repo.
+
 ## Service map
 
 | Service | Browser address | Relevant location |

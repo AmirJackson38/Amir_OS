@@ -128,7 +128,7 @@ This is the canonical hardware reference. Record every identified device even wh
 | Device / asset | Recorded hardware | Evidence and remaining gaps |
 | :--- | :--- | :--- |
 | Admin ThinkPad | Lenovo `20NF0012US`; Ryzen 5 3500U, 4 cores / 8 threads; 8 GiB installed, 5.89 GiB OS-visible; Vega 8; WDC SN520 256 GB | Live Windows CIM inspection 2026-12-14; details below. Earlier notes call it E15 Gen 1; marketing model name not independently checked in this inspection. |
-| **HP Spectre x360** | NVIDIA GeForce MX250; 4K touchscreen; 16 GB RAM; **approximately 500 GB SSD (tentative)** | Amir confirmed these specs on 2026-12-14, expressing uncertainty about storage capacity. Exact SKU, CPU, GPU VRAM and current OS still unknown; not measured on-device. **Separate from the HP Omarchy laptop.** |
+| **HP Spectre x360** | HP Spectre x360 Convertible 15-df1xxx; Intel Core i7-10510U (4 cores / 8 threads @ 1.80 GHz); 16 GB RAM (`16,887,803,904` bytes); NVIDIA GeForce MX250 (2 GB) + Intel UHD Graphics (1 GB); SK hynix PC601 512 GB NVMe (`512,105,932,800` bytes) + 256 GB SDXC Card; Windows 11 Home 10.0.26200 | Live Windows CIM inspection over SSH (`spectre`, `10.0.0.105`) on 2026-12-14. Power plan: High performance. Audio drivers: Realtek HD Audio, Intel SST, Focusrite USB/Thunderbolt ASIO, ASIO4ALL v2. **Separate from the HP Omarchy laptop.** |
 | **HP Omarchy laptop** | HP laptop; exact model, CPU, RAM, GPU and storage unknown | Amir reported replacing Kali with Omarchy on 2026-09-17 and confirmed on 2026-12-14 that this is a different laptop from the Spectre. Current OS user-reported as Omarchy; no live probe. |
 | TARS Pi | Raspberry Pi 4 Model B, 4 GB | Existing §3 entry records 3.7 GiB usable verified 2026-12-14; not re-probed during this inventory review. |
 | Alarm Media Pi | Raspberry Pi 4 Model B, 4 GB; attached 2 TB Lexar SSD | Previously documented in §3 and §4; current hardware not re-probed. Exact SSD SKU remains missing. |
@@ -178,6 +178,8 @@ For every new or refreshed hardware entry, retain: exact model/SKU, CPU, install
 - **OS and user:** Mac OS X `10.15.7` Catalina build `19H2026`; macOS user `owner`.
 - **SSH:** `ssh imac` from the ThinkPad authenticates with an authorized key. This is manual `/usr/sbin/sshd` access, not a launchd service. `/System/Library/LaunchDaemons/ssh.plist` remains `Disabled = true`; persistence needs local administrator action and a reboot check. Owner steps and rollback are in the [iMac audit](IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md).
 - **Storage and data:** working data depends on an external Portable SSD T5. The 1 TB Internal HD is failing and cannot serve as backup. No DAS or Time Machine destination was verified; see the audit and [session record](../memory/sessions/SESSION_2026-12-18_IMAC_SSH.md).
+- **Connection lock-in (2026-12-19):** `ssh imac` (alias also `Amirs-iMac.local`) resolves to `10.0.0.190`, user `owner`, key `~/.ssh/id_ed25519` with `IdentitiesOnly yes`. Re-verified in this session. No password is stored in this repo; credentials live in Vaultwarden.
+- **REAPER studio (2026-12-19):** REAPER `7.17` at `/Applications/REAPER.app`; resource dir `/Users/owner/Library/Application Support/REAPER`. Default project template `ProjectTemplates/Amir Jackson - Hip-Hop Pro Studio.rpp` (41 tracks + master, adapted to the iMac plugin set), FX chains in `FXChains`, SWS auto-color from `sws-autocoloricon.ini`. The MCP bridge runs from `/Users/owner/tools/reaper-daemon` (`reaper_mcp.py`, `bridge/reaper_agent_bridge.lua`, loaded by `Scripts/__startup.lua`) on system Python 3.8.2; write/script gates default to false. Session record: [SESSION_2026-12-18_IMAC_MUSIC_PLAN.md](../memory/sessions/SESSION_2026-12-18_IMAC_MUSIC_PLAN.md).
 
 ---
 
@@ -424,7 +426,8 @@ Authoritative inventory of homelab administrative access, ports, protocols, and 
 | **Samsung S8 Node** | `10.0.0.238` | SSH (8022) | `u0_a211` | SSH Key (`~/.ssh/s8_termux`) | `CONFIGURED` in `~/.ssh/config` |
 | **RealHD Switch #1 (HTTPS)** | https://switch1.amirshomelab.duckdns.org<br>http://192.168.0.2 | HTTPS (443)<br>HTTP (80) | dmin | [redacted 2026-12-14; see Vaultwarden] | VERIFIED (Caddy TLS Ingress + Direct IP, Committed to NVRAM Flash) |
 | **Xfinity Gateway** | `http://10.0.0.1` | HTTP/HTTPS | `admin` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
-| **Apple iMac Desktop** | `10.0.0.190` (`Amirs-iMac.local`) | SSH (22) / VNC (5900) | `owner` | ThinkPad key (authorized) | `SSH VERIFIED MANUALLY`; launchd persistence not configured (`Disabled=true`) |
+| **Apple iMac Desktop** | `10.0.0.190` (`Amirs-iMac.local`) | SSH (22) / VNC (5900) | `owner` | ThinkPad key (authorized, `ssh imac`) | `SSH VERIFIED MANUALLY`; launchd persistence not configured (`Disabled=true`); REAPER MCP bridge on user Python 3.8.2 |
+| **HP Spectre x360** | `10.0.0.105` (`AMIR-JACKSON`) | SSH (22) | `AMIRJ` | ThinkPad key (authorized, `ssh spectre`) | `VERIFIED`; REAPER studio, Premiere MCP and plugin reference host |
 | **Linux Host (10.0.0.7)** | `10.0.0.7` | SSH (22) | `amir` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 
 ---

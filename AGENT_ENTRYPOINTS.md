@@ -6,7 +6,29 @@ On Windows, the repository is `C:/Users/Admin/Documents/Amir_OS`. The shared poi
 
 Known wiring on this machine: opencode's global config injects `START_HERE.md` through `instructions`, and this repository's `AGENTS.md` is auto-loaded inside it. Clients without config support use the shared pointer or the explicit instruction below. No client reads this contract automatically without one of those hookups.
 
-For a new client, explicitly provide this instruction:
+## TARS across clients
+
+Use one local checkout per device. Replace the example root with the actual checkout. Start a fresh session after changing rules. Each provider handles its own sign-in, limits, tools and permissions. Pass a relevant, reviewed handoff for continuity; chat histories do not transfer automatically.
+
+| Client | User-level wiring |
+|---|---|
+| OpenCode | Add the absolute path to `START_HERE.md` to `instructions` in `~/.config/opencode/opencode.jsonc`. |
+| Antigravity app and `agy` | In `~/.gemini/GEMINI.md` include `@[Startup](~/Documents/Amir_OS/START_HERE.md)` and `@[Contract](~/Documents/Amir_OS/identity/COLLABORATION.md)` on separate lines. |
+| Codex CLI | Use the pointer below in `~/.codex/AGENTS.md` (check for `AGENTS.override.md` first). |
+| GitHub Copilot CLI | Use the pointer in `~/.copilot/copilot-instructions.md`. |
+| Other chat clients | Paste the output of `node tools/tars_profile.mjs` into the system instructions. Refresh after changes. |
+
+For Ollama, choose an installed base from `ollama list`. With PowerShell 7, in the repo, use a new filename and unused model name:
+
+```powershell
+node tools/tars_profile.mjs --ollama BASE:TAG | Out-File -NoClobber -Encoding utf8NoBOM Modelfile.tars
+ollama create tars -f Modelfile.tars
+ollama run tars
+```
+
+This builds a snapshot; regenerate it after framework changes. For live file routing use an agent client with filesystem access. Test in a fresh chat: “What is your working name? When do you continue after two failed approaches? What tools and context do you actually have?” Expect TARS and new evidence or a distinct testable hypothesis.
+
+## Pointer for clients with file access
 
 > Read C:/Users/Admin/Documents/Amir_OS/START_HERE.md and follow the route relevant to my request. Tell me if you cannot access it.
 
