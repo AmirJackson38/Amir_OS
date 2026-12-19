@@ -110,7 +110,7 @@ Data accuracy standard enforced:
 | **RealHD 2.5GbE Switch #2** | RealHD SW8-25G-MGV2 | `192.168.0.3` | `1C:2A:A3:2F:2B:43` | `CONFIRMED` | 8-Port 2.5GbE Switch serving Work PC. Connected to ER605 Port 5. Web UI: `http://192.168.0.3/` (`admin` / `[redacted 2026-12-14; see Vaultwarden]`). Reconfigured from default `192.168.2.1`, committed to flash. |
 | **TrueNAS / Lab Node** | Dell OptiPlex 755 (Serial: `HQRN4H1`) | `192.168.0.100` | `00:21:9B:4C:5E:B7` (enp0s25) | `CONFIRMED` | TrueNAS SCALE 24.04.2.5. Intel Core 2 Duo E6550 (2C/2.33GHz), ~6GB RAM, 80GB boot HDD + 320GB data HDD. Web UI: `https://192.168.0.100` (`root` / `[redacted 2026-12-14; see Vaultwarden]`). SSH: Disabled. Target: Re-provision as Container Lab. |
 | **Alarm Media Pi 4** | Raspberry Pi 4 Model B (4GB) | `192.168.0.103` | `2C:CF:67:7D:BE:9C` (eth)<br>`2C:CF:67:7D:BE:9F` (wlan) | `CONFIRMED` | Arch Linux ARM (`alarm`). Media & Cloud server. 2TB Lexar SSD ext4 at `/mnt/storage`. Hosts Immich (`:2283`), Plex (`:32400`), Node Exporter (`:9100`), **Obsidian LiveSync CouchDB (`:5984`)**, **Caddy reverse proxy (`:80/443`)**. SSH: `alarm` / `[redacted 2026-12-14; see Vaultwarden]`. |
-| **Apple iMac / Mac** | Apple Desktop | `10.0.0.190` | `EC:35:86:52:A2:7C` | `CONFIRMED` | Apple MAC Vendor. Open ports: Kerberos (88), EPPC (3031), Apple Remote Desktop VNC (5900), 6881, 49152. |
+| **Apple iMac / Mac** | Apple `iMac13,1`; Intel Core i5-3330S; 8 GB RAM; Mac OS X 10.15.7 Catalina | `10.0.0.190` | `EC:35:86:52:A2:7C` | `CONFIRMED` | Host `Amirs-iMac.local`; user `owner`. SSH (22) verified manually; not launchd-persistent. See [2026-12-18 iMac audit](IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md). |
 | **Linux Device** | Unknown SBC / PC | `10.0.0.7` | Interface: `wlan0` | `UNKNOWN` | `wlan0` UP (`10.0.0.7`), `eth0` DOWN. Pending identity confirmation (potential Pi on Wi-Fi). |
 | **Intel System** | Intel Hardware | `10.0.0.112` | `9C:FC:E8:30:18:3A` | `UNKNOWN` | Intel MAC Vendor. TCP 9002 (WebSocket++ 0.8.2). **NOT TrueNAS**. |
 | **Samsung Device** | Samsung Hardware | `10.0.0.19` | `70:09:71:8A:F5:4C` | `UNKNOWN` | Samsung MAC Vendor. Open ports: 4000, 8001, 8002, 8080 (HTTP), 9080. Likely Smart TV or Mobile. |
@@ -133,7 +133,7 @@ This is the canonical hardware reference. Record every identified device even wh
 | TARS Pi | Raspberry Pi 4 Model B, 4 GB | Existing §3 entry records 3.7 GiB usable verified 2026-12-14; not re-probed during this inventory review. |
 | Alarm Media Pi | Raspberry Pi 4 Model B, 4 GB; attached 2 TB Lexar SSD | Previously documented in §3 and §4; current hardware not re-probed. Exact SSD SKU remains missing. |
 | TrueNAS / lab node | Dell OptiPlex 755; Core 2 Duo E6550; approximately 6 GB RAM; 80 GB boot + 320 GB data HDD | Previously documented CLI findings in §4; current configuration/role not re-verified. |
-| Apple iMac / Mac | Apple desktop identity recorded | Earlier network discovery only; exact model/year, CPU, RAM, GPU, storage and current OS unknown. |
+| Apple iMac / Mac | Apple iMac13,1; Intel Core i5-3330S @ 2.70 GHz; 8 GB RAM; Mac OS X 10.15.7 Catalina | Read-only SSH checks 2026-12-18 confirmed model, CPU, RAM, OS and user `owner`. Source media and OS work depend on an external Portable SSD T5; the 1 TB Internal HD is failing and not a backup target. Exact GPU was not measured in this audit. See [iMac audit](IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md). |
 | Xfinity gateway | ISP gateway; Arris / Technicolor listed as alternatives | Exact model/SKU not established in the existing notes. |
 | Main router | TP-Link Omada ER605 v2 | Previously documented device/UI identification in §3. |
 | Switches ×2 | RealHD SW8-25G-MGV2, eight 2.5GbE ports each | Previously documented as two distinct devices in §3. |
@@ -172,6 +172,12 @@ For every new or refreshed hardware entry, retain: exact model/SKU, CPU, install
 | Left USB-A #2 | Left side | USB 3.0 + SuperSpeed + Powered | 5 Gbps (~500 MB/s practical) | **Recommended (charges devices when off)** |
 | Right USB-A | Right side | USB 2.0 | 480 Mbps (~60 MB/s practical) | **Avoid for storage** |
 | USB-C | Power Port | Power-only (no data) | — | Charging only |
+
+### Apple iMac (`Amirs-iMac.local`, `10.0.0.190`)
+- **Model and compute:** `iMac13,1`; Intel Core i5-3330S @ 2.70 GHz; 8 GB RAM (`8589934592` bytes), read over SSH on 2026-12-18.
+- **OS and user:** Mac OS X `10.15.7` Catalina build `19H2026`; macOS user `owner`.
+- **SSH:** `ssh imac` from the ThinkPad authenticates with an authorized key. This is manual `/usr/sbin/sshd` access, not a launchd service. `/System/Library/LaunchDaemons/ssh.plist` remains `Disabled = true`; persistence needs local administrator action and a reboot check. Owner steps and rollback are in the [iMac audit](IMAC_SSH_AND_MEDIA_AUDIT_2026-12-18.md).
+- **Storage and data:** working data depends on an external Portable SSD T5. The 1 TB Internal HD is failing and cannot serve as backup. No DAS or Time Machine destination was verified; see the audit and [session record](../memory/sessions/SESSION_2026-12-18_IMAC_SSH.md).
 
 ---
 
@@ -418,7 +424,7 @@ Authoritative inventory of homelab administrative access, ports, protocols, and 
 | **Samsung S8 Node** | `10.0.0.238` | SSH (8022) | `u0_a211` | SSH Key (`~/.ssh/s8_termux`) | `CONFIGURED` in `~/.ssh/config` |
 | **RealHD Switch #1 (HTTPS)** | https://switch1.amirshomelab.duckdns.org<br>http://192.168.0.2 | HTTPS (443)<br>HTTP (80) | dmin | [redacted 2026-12-14; see Vaultwarden] | VERIFIED (Caddy TLS Ingress + Direct IP, Committed to NVRAM Flash) |
 | **Xfinity Gateway** | `http://10.0.0.1` | HTTP/HTTPS | `admin` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
-| **Apple iMac Desktop** | `10.0.0.190` | VNC (5900) / SSH | macOS User | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
+| **Apple iMac Desktop** | `10.0.0.190` (`Amirs-iMac.local`) | SSH (22) / VNC (5900) | `owner` | ThinkPad key (authorized) | `SSH VERIFIED MANUALLY`; launchd persistence not configured (`Disabled=true`) |
 | **Linux Host (10.0.0.7)** | `10.0.0.7` | SSH (22) | `amir` | **GAP: Missing from docs** | `PENDING DOCUMENTATION` |
 
 ---
