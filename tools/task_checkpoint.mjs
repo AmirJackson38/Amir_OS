@@ -117,7 +117,7 @@ export function printRecovery(root = ROOT) {
   if (tasks.length > 5) console.log(`${tasks.length - 5} more tasks; use task_checkpoint.mjs status.`);
   console.log('Checkpoints are reported evidence, not live runtime proof. Confirm current user intent.');
 }
-function main() {
+async function main() {
   const [command = 'brief', ...tokens] = process.argv.slice(2);
   const args = {};
   for (let i = 0; i < tokens.length; i += 2) {
@@ -136,9 +136,22 @@ function main() {
   else if (command === 'status') console.log(JSON.stringify(args.id ? loadTask(ROOT, args.id) : recovery(), null, 2));
   else {
     const state = mutate(ROOT, command, args);
-    console.log(JSON.stringify({ id: state.id, revision: state.revision, status: state.status, lastStep: state.steps.at(-1)?.id, lastStepStatus: state.steps.at(-1)?.status, next: state.next }, null, 2));
+    const summary = { id: state.id, revision: state.revision, status: state.status, lastStep: state.steps.at(-1)?.id, lastStepStatus: state.steps.at(-1)?.status, next: state.next };
+    if (command === 'close') {
+      // Optional suggestions must never invalidate a successful checkpoint.
+      try {
+        const { suggest, discover } = await import('./lesson_suggestions.mjs');
+        const matches = Object.keys(suggest(state));
+        if (matches.length) summary.lessonSuggestions = matches;
+        const repeats = discover(recovery(ROOT),state.id);
+        if (repeats.length) summary.relatedChecks = repeats.slice(0,3);
+      } catch {
+        console.error('Checkpoint closed. Optional lesson suggestions unavailable.');
+      }
+    }
+    console.log(JSON.stringify(summary, null, 2));
   }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
+  try { await main(); } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

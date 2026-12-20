@@ -1,0 +1,3 @@
+# Shared proposal review
+Added tools/skill_review.py to the shared checkout using the existing queue writer. Four review tests and eight memory safety tests passed, plus repository health. Manual capture and decision only. Normalized condition and method detect repeats, not paraphrases.
+Pending 0b2e9581e7b9b28317be records the four-client adapter test. No promotion or Hermes runtime installation. Review evidence before deciding. Other devices need a deliberate handoff.

@@ -8,6 +8,25 @@ Known wiring on this machine: opencode's global config injects `START_HERE.md` t
 
 ## TARS across clients
 
+### Shared skill and workflow catalog
+
+For a portable workflow-only copy, use `node tools/knowledge/build.mjs INSTALL_DIR NEW_OUTPUT_DIR` from the repository root. INSTALL_DIR is a separate npm directory containing @knolo/core 6.2.6 (tested with @knolo/cli 6.2.12). Run `node NEW_OUTPUT_DIR/read.mjs` to verify. See [offline usage](tools/knowledge/README.md). The builder uses an explicit list of nine workflows. Review changes before moving the snapshot to another device.
+
+Use the local checkout with Node 18+ and no installed packages. From the root run
+
+```sh
+node tools/tars_workflows.mjs list
+node tools/tars_workflows.mjs list "regression"
+node tools/tars_workflows.mjs read tdd
+node tools/tars_workflows.mjs export
+```
+
+The export is a JSON array of registered skill and workflow texts with SHA-256 hashes over UTF-8 text normalized to LF. Review it before sharing. Without Node, follow the paths in manifest.json or supply one Markdown document directly to the model. Referenced project files remain separate.
+
+For stdio MCP, launch Node with the absolute path to tools/tars_workflows.mjs and the argument `mcp`. Generate a local configuration fragment using `node tools/tars_workflows.mjs config opencode` or `node tools/tars_workflows.mjs config json` for clients using mcpServers. Merge only the server entry into existing settings. Regenerate on each device. Restart the server after edits.
+
+Call `tars_catalog` with {} for metadata, {"query":"regression"} for literal search or {"id":"tdd"} for one document. This server reads the catalog at startup. It never runs workflows or grants tools. Context Mode remains a separate optional adapter.
+
 Use one local checkout per device. Replace the example root with the actual checkout. Start a fresh session after changing rules. Each provider handles its own sign-in, limits, tools and permissions. Pass a relevant, reviewed handoff for continuity; chat histories do not transfer automatically.
 
 | Client | User-level wiring |

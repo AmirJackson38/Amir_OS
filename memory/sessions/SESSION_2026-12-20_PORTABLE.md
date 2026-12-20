@@ -1,0 +1,4 @@
+# Shared TARS capabilities
+Amir requested harness-independent improvements. Recorded in identity/COLLABORATION.md. Shared discovery via START_HERE.md and AGENT_ENTRYPOINTS.md.
+tools/test_tars_workflows.mjs passed under Node 24.11 and 24.22.1 for all 13 documents, CLI and two MCP command formats. Repository health passed. Checked startup references in OpenCode, Gemini, Copilot and Codex files. No live harness tests or Pi deployment. Context Mode remains a separate Codex registration.
+Next verify native client integrations individually before claiming activation. Keep shared documents independent of client caches.

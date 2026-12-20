@@ -63,9 +63,73 @@
       "path": "skills/tars-world-engine/SKILL.md",
       "version": "1.0.0",
       "requires": []
+    },
+    {
+      "id": "tars-mcp-verification",
+      "path": "skills/tars-mcp-verification/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "0b2e9581e7b9b28317be",
+      "sha256": "275fe1acc1188a9a5b36ea070dde42c103d72760e1410087325ba06ec18790e2"
+    },
+    {
+      "id": "tars-snapshot-verification",
+      "path": "skills/tars-snapshot-verification/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "0e4dc4ce4682f881dbda",
+      "sha256": "60a2aa99169a34764f2e1cf2aa5f18040084099f33ad63560fbca26cac6987e7"
+    },
+    {
+      "id": "tars-search-validation",
+      "path": "skills/tars-search-validation/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "9567b27accd7251a9ee3",
+      "sha256": "3c81c6b21887a3c9cae253d3725f6bf360028fdca14a2b29a00bdd3d5610ef5e"
+    },
+    {
+      "id": "tars-dataviewjs-testing",
+      "path": "skills/tars-dataviewjs-testing/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "341909cb90f5b078f37c",
+      "sha256": "cddf16654cf5354cdaf689e854f50581ba82a52b2316e17a1da260066b3bce9e"
+    },
+    {
+      "id": "tars-git-push-verification",
+      "path": "skills/tars-git-push-verification/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "bad295bfe7bf93f15f32",
+      "sha256": "619f968d92c65d020030d2d6344c31fc5d03c68810a1a2411b1b4a85c42a36fd"
+    },
+    {
+      "id": "tars-feed-validation",
+      "path": "skills/tars-feed-validation/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "cbf3e0eee62e5bb360fe",
+      "sha256": "88a26c067bb74304a05b354832c7d68019cb99d19ef36089fb484105228db924"
+    },
+    {
+      "id": "tars-dashboard-testing",
+      "path": "skills/tars-dashboard-testing/SKILL.md",
+      "version": "1.0.0",
+      "requires": [],
+      "proposal": "e2b69ef0130e6c60e1d7",
+      "sha256": "aa3e13905b0560d1e83ccc07d9fcecc35f8624de29199acea0eb001ef80ddae8"
     }
   ],
   "workflows": [
+    {
+      "id": "tdd",
+      "path": "workflows/tdd.md",
+      "version": "1.0.0",
+      "requires_skills": [],
+      "source": "https://github.com/mattpocock/skills",
+      "rollback": "Remove the tdd entry, START_HERE reference and workflows/tdd.md"
+    },
     {
       "id": "plan",
       "path": "workflows/plan.md",
@@ -116,6 +180,26 @@
     }
   ],
   "tools": [
+    {
+      "id": "publish_skill",
+      "path": "tools/publish_skill.py",
+      "description": "Preview or register one accepted local skill with version and digest"
+    },
+    {
+      "id": "skill_review",
+      "path": "tools/skill_review.py",
+      "description": "Preview, submit and manually review evidence-backed skill proposals"
+    },
+    {
+      "id": "tars_workflows",
+      "path": "tools/tars_workflows.mjs",
+      "description": "Read-only workflow and skill catalog via JSON, Markdown or MCP stdio"
+    },
+    {
+      "id": "context_mode_check",
+      "path": "tools/context_mode_check.mjs",
+      "description": "Offline npm route preflight for Context Mode. Exit 1 lists missing prerequisites. No installation or hooks."
+    },
     {
       "id": "agent_bootstrap",
       "path": "tools/agent_bootstrap.mjs",

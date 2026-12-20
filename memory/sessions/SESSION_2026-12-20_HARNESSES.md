@@ -1,0 +1,3 @@
+# TARS catalog on Windows
+Registered tars_catalog for user OpenCode, Copilot CLI and agy, and project Codex. Each config has an adjacent .pre-tars-1220 backup. Remove the individual entry to roll back while retaining later edits.
+Native CLIs reported the entry and OpenCode reported connected. Independently tested all four configured commands by MCP initialization and tars-memory retrieval against SKILL.md. No model calls, Pi deployment or Context Mode expansion. New client sessions still need in-chat validation.

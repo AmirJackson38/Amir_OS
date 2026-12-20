@@ -1,0 +1,4 @@
+# Amir OS Context Mode
+Codex mcp get tars_context verified project config after adding trust for Documents/Amir_OS. Backup in ~/.codex/config.toml.before-tars-context-1220. Local .codex/config.toml references .amir-state/context-trial-1220 and cached Node. Preserve both. Remove the server section to disable. No hooks. Index only approved non-sensitive content.
+bench.mjs tested nine workflows (6122 bytes), returned 404, 549, 656 bytes for three successful searches. Text only. Fresh project session still needs verification.
+Hermes https://github.com/NousResearch/hermes-agent offers skill generation and session search. Prefer reviewed proposals through existing memory review before enabling agent-written skills. Knolo https://github.com/HiveForensics-AI/knolo-core offers digest-pinned knowledge images. First candidate is a local workflow-only snapshot excluding private history. Neither installed.

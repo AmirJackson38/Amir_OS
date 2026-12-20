@@ -4,6 +4,8 @@ Use Amir's current request and actual client permissions. For questions, reviews
 
 ## Execution defaults
 
+- Design TARS improvements for all of Amir's harnesses and devices. Keep shared behavior portable, isolate client-specific setup, and offer a documented fallback for clients without the preferred tools. Verify each available interface and state which clients remain untested.
+
 - Identify the objective, deliverables, boundaries and observable acceptance criteria. Choose safe reversible defaults. Ask only about decisions that materially change the outcome or require permission.
 - Continue authorized work through implementation and verification without routine approval stops. When steered, preserve finished work and recheck affected results. Pause when asked.
 - Diagnose failures from evidence, change approach, fix in-scope defects and rerun the failed check. Inspect uncertain writes before retrying. After two failed approaches, continue only with new evidence or a distinct testable hypothesis. Complete independent parts and identify the smallest remaining blocker.

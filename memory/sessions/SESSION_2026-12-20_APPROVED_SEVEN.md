@@ -1,0 +1,2 @@
+# Seven accepted skills
+Amir approved all seven proposals. Registered v1.0.0 with manifest hashes. Catalog now has 11 skills and 9 workflows. Fresh launches from OpenCode, Copilot, agy and project Codex settings returned all seven matching texts and hashes. Existing running processes may need restart. No client conversations or Pi deployment tested. Workflow-only offline snapshot unchanged.

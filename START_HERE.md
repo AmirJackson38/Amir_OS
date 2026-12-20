@@ -10,6 +10,8 @@ For Amir OS operational/repository work or recovery after a model switch, run `n
 
 | Task | Context |
 |---|---|
+| Capture or review a reusable technique | See skill proposals in `MEMORY_PROTOCOL.md`. Preview with `python tools/skill_review.py preview proposal.json`. |
+| Find TARS workflows or skills across clients | `node tools/tars_workflows.mjs list` or read `manifest.json`. See `AGENT_ENTRYPOINTS.md` for MCP and offline use. |
 | Amir OS repository or operational changes | `AGENTS.md` |
 | TARS device or application work | `AGENTS.md` → TARS route |
 | Homelab services or SSH | `AGENTS.md`, `docs/HOMELAB_QUICK_REFERENCE.md` |
@@ -18,4 +20,4 @@ For Amir OS operational/repository work or recovery after a model switch, run `n
 | Learning or personal planning | `C:/Users/Admin/Documents/Amir's Obsidian Vault/Home.md`, then `Learning Queue.md` |
 | Ownership or conflicting records | `MEMORY_PROTOCOL.md` |
 
-Optional prompts: `workflows/<name>.md` for build, debug, verify, deploy, research, plan, grill-me or learn. Select individually as useful. Amir can ask naturally; infer the brief where safe: **Goal / Context / Deliverable / Boundaries and budget / Acceptance check**.
+Optional prompts: `workflows/<name>.md` for build, debug, tdd, verify, deploy, research, plan, grill-me or learn. Select individually as useful. Amir can ask naturally; infer the brief where safe: **Goal / Context / Deliverable / Boundaries and budget / Acceptance check**.

@@ -1,0 +1,4 @@
+# 2026-12-20 Engineering pilot
+Registered optional workflows/tdd.md with source and rollback in manifest.json. Existing grill-me, debug and verify already cover planning and verification. No external hooks or bulk imports.
+Repository health passed under the user account. Three tests in tools/test_context_mode.mjs passed on Node 24.11.0 and 24.22.1. The default runtime misses the 24.15.0 minimum. Bundled Node passed preliminary user path checks. Restricted PATH can hide npm.
+Next evaluate a pinned Context Mode package in isolation and verify its actual runtime before enabling any hooks. No install, Pi change or runtime claims.

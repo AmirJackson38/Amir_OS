@@ -1,0 +1,2 @@
+# Portable skill publisher
+tools/publish_skill.py creates a v1 Markdown skill and local manifest registration from one accepted proposal. Five publisher tests including fresh catalog MCP and JSON readback, five review and eight memory tests passed. Existing 13 documents and repo health passed. Only a temporary fixture was published during tests. Real decisions are separate. Refresh catalog processes after registration.

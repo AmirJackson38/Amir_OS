@@ -1,0 +1,2 @@
+# Shared checkpoint suggestions
+Checkpoint CLI close can report three rule-based suggestions. No auto-submit or auto-promotion. Verified 4 suggestion, 5 checkpoint, 4 review and 8 memory tests and repository checks. Replayed four local checkpoints. Existing adapter proposal matched, snapshot and retrieval queued manually. Three pending. Review evidence before decisions. No external harness or Pi test.

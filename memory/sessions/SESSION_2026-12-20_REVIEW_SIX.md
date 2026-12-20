@@ -1,0 +1,3 @@
+# Technique review
+Six remaining pairs yielded three proposals covering push verification, feed checks and rendered DOM checks. Historical records only. No live systems retested. Seven total proposals await review, including the earlier four. No promotion.
+Read-only discovery coverage linked all seven pairs at test time. Queue hash unchanged across report. 25 tests and repository health passed. See MEMORY_PROTOCOL.md for the cross-client command. Review before adoption.

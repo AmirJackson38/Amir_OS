@@ -1,0 +1,3 @@
+# Portable workflows
+Local .amir-state/knolo-1220/TARS-workflows.zip SHA256 2FAA765EC89D64F29129DB9F0CFDF919A21EC2E35A788A30A70EE042D76D2992
+Knolo CLI 6.2.12 core 6.2.6. Nine workflow texts matched, CLI health and query passed, extracted offline reader rejected altered JSON. Rebuild instructions in AGENT_ENTRYPOINTS.md. Includes first name. Local only. No remote client or Pi test. Refresh after workflow edits.

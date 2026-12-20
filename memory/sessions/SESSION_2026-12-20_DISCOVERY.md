@@ -1,0 +1,2 @@
+# Local technique discovery
+Added --discover and optional close summary to shared checkpoint tooling. 24 tests and repository checks passed. Initial 81 journal entries yielded seven related pairs after tuning. One reviewed for a pending DataviewJS proposal. Six remaining pairs have no judgment yet. Lexical matches only. No automatic approval or deployment.
